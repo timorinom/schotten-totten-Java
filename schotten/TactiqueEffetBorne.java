@@ -1,18 +1,20 @@
 package schotten;
 
 public class TactiqueEffetBorne extends Carte {
-	private boolean isColinMallard;
+	private boolean isColinMaillard;
 	
-	public TactiqueEffetBorne(boolean isColinMallard) {
+	public TactiqueEffetBorne(boolean isColinMaillard) {
 		super(true);
-		this.isColinMallard= isColinMallard;	
+		this.isColinMaillard= isColinMaillard;	
 	}
 	
-	public boolean IsColin() {
-		return this.isColinMallard;
+	public boolean getIsColinMaillard() {
+		return this.isColinMaillard;
 	}
+	
+	
 	public void tactique() {
-		if (this.IsColin()) {
+		if (this.isColinMaillard) {
 			///Faire effet de la carte tactique du colin mallard
 		}
 		else {

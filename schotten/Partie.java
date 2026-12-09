@@ -7,6 +7,7 @@ public class Partie {
 	private Pioche pioche;
 	private ArrayList<Joueur> joueurs;
 	private boolean withVariante;
+	public static Scanner scanner = new Scanner(System.in);
 	
 	public Partie(boolean withVariante) {
 		this.withVariante = withVariante;
@@ -21,6 +22,4 @@ public class Partie {
 	public void addJoueur(Joueur j) {
 		this.joueurs.add(j);
 	}
-	
-	
 }
