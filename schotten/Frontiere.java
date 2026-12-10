@@ -1,11 +1,20 @@
 package schotten;
 
 import java.util.*;
-import java.util.random.RandomGenerator.LeapableGenerator;
 
 public class Frontiere {
 	private static ArrayList<Borne> listBorne;
 	private static int[] scoreCount; /*0=borneLibre, 1=Joueur1WinBorne, 2=Joueur2WinBorne*/
+	
+	public static void createBorne() {
+		listBorne = new ArrayList<Borne>();
+		for(int i=0; i<9; i++) {
+			listBorne.add(new Borne());
+		}
+		scoreCount = new int[15];
+		Arrays.fill(scoreCount, 0); //on remplit les cases du tableau de 0, aucun des 2 joueurs n'a gagné cette case encore.
+		return;
+	}
 	
 	public static void checkEnd() {
 		int scoreJoueur1 = 0;
@@ -36,6 +45,7 @@ public class Frontiere {
 			System.out.println("Partie terminée.");
 			if(scoreJoueur1 > scoreJoueur2 || nombreDeBornePossedeALaSuiteJ1 >=3) System.out.println("Le joueur 1 à gagné");
 			else System.out.println("Le joueur 1 à gagné");
+			Partie.partiTerminee();
 		}
 	}
 
@@ -43,7 +53,7 @@ public class Frontiere {
 		int positionBorne = listBorne.indexOf(borne);
 		
 		if(priority) scoreCount[positionBorne] = 1;
-		else scoreCount[positionBorne] = 1;
+		else scoreCount[positionBorne] = 2;
 		
 		checkEnd();
 		

@@ -7,46 +7,46 @@ public class Pioche {
 	private static LinkedList<Carte> piocheTactique;
 	
 	public Pioche() {
-		this.piocheClan= new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteClan comme un type de LinkedList directement
+		piocheClan= new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteClan comme un type de LinkedList directement
 		Number[] n=Number.values(); // ici values renvoie un tableau de Number
 		Couleur[] c=Couleur.values(); // ici values renvoie un tableau de Couleur
 		for(int i=0 ; i < n.length; i++){
 			for(int j=0 ; j < c.length ; j++){
 				Carte carte = new CarteClan(n[i] , c[j] );
 				// on ajoute cette carte au tas de cartes
-				this.piocheClan.add(carte);
+				piocheClan.add(carte);
 			}
 		}
 		
 		
-		this.piocheTactique=new LinkedList<Carte>();
+		piocheTactique=new LinkedList<Carte>();
 		
 		Carte carte = new TactiqueEspion();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueJoker();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiquePorteBouclier();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueEffetBorne(false);
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueEffetBorne(true);
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueBanshee();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueStratege();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new TactiqueTraitre();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		
 		carte = new ChasseurDeTete();
-		this.piocheTactique.add(carte);
+		piocheTactique.add(carte);
 		//Ok c'est bon il  ya les 9.
 		
 		shuffle();

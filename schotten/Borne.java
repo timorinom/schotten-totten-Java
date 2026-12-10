@@ -9,9 +9,9 @@ public class Borne {
 	private boolean borneWon= false;
 	
 	public Borne() {
-		this.listJoueur1 = null;
-		this.listJoueur2 = null;
-		this.listTactiqueEffetBorne = null;
+		this.listJoueur1 = new ArrayList<Carte>();
+		this.listJoueur2 = new ArrayList<Carte>();
+		this.listTactiqueEffetBorne = new ArrayList<TactiqueEffetBorne>();
 		this.borneWon = false;
 	}
 	

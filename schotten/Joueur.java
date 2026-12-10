@@ -40,15 +40,15 @@ public class Joueur {
 	}
 
 	public void jouer(Joueur adversaire) {
-		System.out.println("Tour de Joueur ");
-		if(this.getJoueur1or2()) System.out.print("1 de jouer :");
-		else System.out.print("2 de jouer : ");
+		System.out.print("Tour de Joueur ");
+		if(this.getJoueur1or2()) System.out.println("1 de jouer :");
+		else System.out.println("2 de jouer : ");
 		
 		int i = 0;
 		while(i < 1) {
 			try {
 				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main)");
-				int choix = Integer.getInteger(Partie.scanner.nextLine());
+				int choix = Integer.parseInt(Partie.scanner.nextLine());
 				Carte carteChoisi = listCartes.get(choix);
 				
 				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
@@ -56,7 +56,7 @@ public class Joueur {
 					
 					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
 					
-					choix = Integer.getInteger(Partie.scanner.nextLine());
+					choix = Integer.parseInt(Partie.scanner.nextLine());
 					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
 					
 					if(borne.isBorneFull(this.getJoueur1or2())) throw new Exception("Borne déjà pleine"); // on vérifie que la borne en question n'est pas déjà pleine du côté du joueur qui veut poser sa carte
@@ -69,7 +69,7 @@ public class Joueur {
 				else if(carteChoisi instanceof TactiqueEffetBorne) {
 					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
 					
-					choix = Integer.getInteger(Partie.scanner.nextLine());
+					choix = Integer.parseInt(Partie.scanner.nextLine());
 					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
 					
 					if(borne.getBorneWon()) throw new Exception("Borne déjà pleine"); //si la borne est déjà gagné, on ne peut plus la modifier.
@@ -96,11 +96,11 @@ public class Joueur {
 			try {
 				System.out.println("Carte posé, dans quelle pioche souhaitez vous piocher ? ('clan' ou 'tactique').");
 				String choix = Partie.scanner.nextLine();
-				if(choix == "clan") {
+				if(choix.equals("clan")) {
 					this.piocher(true);
 					i+=1;
 				}
-				else if(choix == "tactique") {
+				else if(choix.equals("tactique")) {
 					this.piocher(false);
 					i+=1;
 				}
