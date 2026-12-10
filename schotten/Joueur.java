@@ -1,9 +1,123 @@
 package schotten;
 
+import java.util.*;
+
 public class Joueur {
-	private int numJoueur;
+	private boolean numJoueur; //true = joueur1, false = joueur2
+	private ArrayList<Carte> listCartes;
+	private boolean bot = false;
 	
-	public int getNumJoueur() {
-		return this.numJoueur;
+	public Joueur(boolean j1or2, boolean bot) {
+		this.numJoueur = j1or2;
+		this.listCartes = new ArrayList<Carte>();
+		this.bot = bot;
+		
+		int nbHandCard = 6; //sans les cartes tactiques.
+		if(Partie.isPlayingWithTactique())  nbHandCard = 7; //7 cartes par joueur avec les cartes Tactiques
+		
+		for(int i = 0; i<nbHandCard; i++) {
+			this.listCartes.add(Pioche.getCarteClan());
+		}
 	}
+
+	
+	public void removeCarteFromListCartes(int numCarte) {
+		this.listCartes.remove(numCarte-1);
+	}
+	
+	//verifier en amont (dans la méthode qui appelle celle-ci) si la pioche n'est pas déjà vide.
+	public void piocher(boolean pioche1ou2) { //vrai = pioche Clan, faux = pioche Tactique
+		if(pioche1ou2) this.listCartes.add(Pioche.getCarteClan());
+		else this.listCartes.add(Pioche.getCarteTactique());
+	}
+	
+	public boolean getJoueur1or2() {
+		return this.numJoueur;
+	}	
+
+	public boolean isHandEmpty() {
+		return listCartes.size() == 0;
+	}
+
+	public void jouer(Joueur adversaire) {
+		System.out.println("Tour de Joueur ");
+		if(this.getJoueur1or2()) System.out.print("1 de jouer :");
+		else System.out.print("2 de jouer : ");
+		
+		int i = 0;
+		while(i < 1) {
+			try {
+				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main)");
+				int choix = Integer.getInteger(Partie.scanner.nextLine());
+				Carte carteChoisi = listCartes.get(choix);
+				
+				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
+				if(!carteChoisi.getIsTactique() || carteChoisi instanceof TroupesElites) { 
+					
+					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
+					
+					choix = Integer.getInteger(Partie.scanner.nextLine());
+					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
+					
+					if(borne.isBorneFull(this.getJoueur1or2())) throw new Exception("Borne déjà pleine"); // on vérifie que la borne en question n'est pas déjà pleine du côté du joueur qui veut poser sa carte
+					
+					borne.addCarteToListCarte(this.getJoueur1or2(), carteChoisi); // on pose la carte
+					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
+					this.removeCarteFromListCartes(choix);
+					i+=1;
+				}
+				else if(carteChoisi instanceof TactiqueEffetBorne) {
+					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
+					
+					choix = Integer.getInteger(Partie.scanner.nextLine());
+					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
+					
+					if(borne.getBorneWon()) throw new Exception("Borne déjà pleine"); //si la borne est déjà gagné, on ne peut plus la modifier.
+					
+					borne.addCarteToListTactiqueEffetBorne((TactiqueEffetBorne) carteChoisi);
+					this.removeCarteFromListCartes(choix);
+					i+=1;
+				}
+				else {//il ne nous reste plus que les cartes tactiques ruses comme choix possible.
+					((TactiqueRuse) carteChoisi).Tactique(this);
+					this.removeCarteFromListCartes(choix);
+					i+=1;
+				}
+					
+			} catch (Exception e) {
+				System.out.println(e.getMessage());
+				System.out.println("Valeur incorrect !");
+				// TODO: handle exception
+			}			
+		}		
+	
+		i=0;
+		while(i<1) {
+			try {
+				System.out.println("Carte posé, dans quelle pioche souhaitez vous piocher ? ('clan' ou 'tactique').");
+				String choix = Partie.scanner.nextLine();
+				if(choix == "clan") {
+					this.piocher(true);
+					i+=1;
+				}
+				else if(choix == "tactique") {
+					this.piocher(false);
+					i+=1;
+				}
+				else throw new Exception();
+				
+			} catch (Exception e) {
+				if(e.getMessage() != null) System.out.println(e.getMessage());
+				System.out.println("Valeur incorrect !");
+			}
+		}
+		
+		System.out.println("Maintenant que vous avez joué et pioché, c'est au tour de l'adversaire : ");
+		adversaire.jouer(this);
+		return;
+		
+	
+	}
+	
+	
 }

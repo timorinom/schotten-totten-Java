@@ -1,6 +1,5 @@
 package schotten;
 
-import java.lang.foreign.ValueLayout;
 import java.util.*;
 
 public class Borne {
@@ -32,16 +31,23 @@ public class Borne {
 		return borneWon;
 	}
 	
-	public void addCarteToListCarte(Joueur j, Carte carte) {
-		if(j.getNumJoueur() == 1) listJoueur1.add(carte);
-		else listJoueur2.add(carte);
+	public void addCarteToListCarte(boolean j1or2, Carte carte) {
+		if(j1or2) this.listJoueur1.add(carte);
+		else this.listJoueur2.add(carte);
 	}
 	
-	public void removeCarteToListJoueur(Joueur j, Carte carte) {
-		if(j.getNumJoueur() == 1) listJoueur1.remove(carte);
+	public void removeCarteFromListJoueur(boolean j1or2, Carte carte) {
+		if(j1or2) listJoueur1.remove(carte);
 		else listJoueur2.remove(carte);
 	}
 
+	public void addCarteToListTactiqueEffetBorne(TactiqueEffetBorne carteTactiqueEffetBorne) {
+		this.listTactiqueEffetBorne.add(carteTactiqueEffetBorne);
+	}
+	
+	public void removeCarteFromListTactiqueEffetBorne(TactiqueEffetBorne carteTactiqueEffetBorne) {
+		this.listTactiqueEffetBorne.remove(carteTactiqueEffetBorne);
+	}
 	
 	public boolean priority(Joueur j) {
 		/*true si le joueur j a la priorite, false si le joueur opposant a la priorite*/
@@ -69,7 +75,8 @@ public class Borne {
 		}
 		
 		//on compare les 2 listes en attribuant un nombre  de point à chaque fois.
-		if(listTactiqueEffetBorne.size() == 0){
+		//si il n'ya pas d'effet de carte tactique sur la borne OU si il n'y a pas le colin-Maillard mais potentiellement la bataille de boue
+		if(listTactiqueEffetBorne.size() == 0 || (listTactiqueEffetBorne.size() == 1 && !listTactiqueEffetBorne.get(0).getIsColinMaillard())){
 			if(brelan(listJoueur1)) puissanceJ1 += 4;
 			else {
 				if(suite(listJoueur1))puissanceJ1 +=2;
@@ -85,14 +92,23 @@ public class Borne {
 			
 			if(puissanceJ1 < puissanceJ2) return false;
 			else if(puissanceJ1 > puissanceJ2) return true;
-			else return (somme(listJoueur1) > somme(listJoueur2));
+			else if(somme(listJoueur1) != somme(listJoueur2)) {
+				return (somme(listJoueur1) > somme(listJoueur2));
+			}
+			//si les 2 sommes sont égales, les compositions aussi, renvoie le premier joueur qui a compléter la borne, donc pas j mais l'autre
+			else return !j.getJoueur1or2();
 			
 		}
+		//donc si il y a colin maillard :
 		else {
-			
+			//si les 2 sommes ne sont pas égales
+			if(somme(listJoueur1) != somme(listJoueur2)) {
+				//renvoie vrai si joueur1 gagne, faux si joueur 2 gagne
+				return (somme(listJoueur1) > somme(listJoueur2));
+			}
+			//si les 2 sommes sont égales, renvoie le premier joueur qui a compléter la borne, donc pas j mais l'autre
+			else return !j.getJoueur1or2();
 		}
-		
-		return true;
 	}
 	
 	public int somme(ArrayList<Carte> listCartes) {
@@ -155,9 +171,7 @@ public class Borne {
 		return true;
 	}
 	
-	
-	
-	public boolean isBorneFull(Joueur j) {
+	public boolean isBorneFull(boolean j1or2) {
 		int nombreCarteNecessaireBorneFull = 3;
 		
 		for(int i = 0; i < this.listTactiqueEffetBorne.size(); i++) {
@@ -166,14 +180,8 @@ public class Borne {
 			}
 		}
 		
-		switch(j.getNumJoueur()) {
-		case 1:
-			return (this.listJoueur1.size() >= nombreCarteNecessaireBorneFull);
-		case 2:
-			return (this.listJoueur2.size() >= nombreCarteNecessaireBorneFull);
-		default:
-			return false;
-		}
+		if(j1or2) return (this.listJoueur1.size() >= nombreCarteNecessaireBorneFull);
+		else return (this.listJoueur2.size() >= nombreCarteNecessaireBorneFull);
 	}
 	
 	public boolean isBorneFull() {
@@ -188,7 +196,17 @@ public class Borne {
 		//renvoie vrai si les 2 listes sont pleines, faux sinon.
 	}
 	
+	public Carte getCarteListJoueur(boolean j1or2, int i) {
+		if(j1or2) return this.listJoueur1.get(i);
+		else return this.listJoueur2.get(i);
+	}
 	
+	public TactiqueEffetBorne getCarteTactiqueEffetBorne(int i) {
+		return this.listTactiqueEffetBorne.get(i);
+	}
 	
-	
+	public boolean isBornEmpty(boolean j1or2) {
+		if(j1or2) return this.listJoueur1.size() == 0;
+		else return this.listJoueur2.size()==0;
+	}
 }

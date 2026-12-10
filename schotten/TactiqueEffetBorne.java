@@ -11,14 +11,4 @@ public class TactiqueEffetBorne extends Carte {
 	public boolean getIsColinMaillard() {
 		return this.isColinMaillard;
 	}
-	
-	
-	public void tactique() {
-		if (this.isColinMaillard) {
-			///Faire effet de la carte tactique du colin mallard
-		}
-		else {
-			///Faire effet de la carte tactique de la bataille de boue
-		}
-	}
 }

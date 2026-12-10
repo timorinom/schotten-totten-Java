@@ -48,4 +48,8 @@ public class Frontiere {
 		checkEnd();
 		
 	}
+
+	public static Borne getBorne(int numBorne) {
+		return listBorne.get(numBorne);
+	}
 }

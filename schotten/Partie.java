@@ -6,6 +6,7 @@ public class Partie {
 	private ArrayList<Carte> extensions;
 	private Pioche pioche;
 	private ArrayList<Joueur> joueurs;
+	private static boolean withTactique;
 	private boolean withVariante;
 	public static Scanner scanner = new Scanner(System.in);
 	
@@ -21,5 +22,9 @@ public class Partie {
 	
 	public void addJoueur(Joueur j) {
 		this.joueurs.add(j);
+	}
+	
+	public static boolean isPlayingWithTactique() {
+		return withTactique;
 	}
 }

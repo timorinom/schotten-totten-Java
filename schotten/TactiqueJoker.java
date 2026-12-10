@@ -1,43 +1,46 @@
 package schotten;
-import java.awt.Color;
-import java.util.Scanner;
 
-public class TactiqueJoker implements TroupesElites{
+public class TactiqueJoker extends Carte implements TroupesElites{
 
+	
+	public TactiqueJoker() {
+		super(true);
+	}
+	
 	@Override
 	public Object[] tactique() {
 		//renvoyer d'abord le nombre puis la couleur, renvoyer les 2 obligatoirements.
 		
-		String color = "";
-		int number = 0;
+		String colorString = "";
+		int numberInt = 0;
 		Couleur couleur = null;
 		
 		while (couleur == null) {			
 			try {
-				System.out.println("Choisissez une couleur parmi : ROUGE, VERT, BLEU, MARRON, VIOLET, JAUNE");		
-				color = Partie.scanner.nextLine();
-			    couleur = Couleur.valueOf(color);
+				System.out.println("Choisissez une couleur parmi : ROUGE, VERT, BLEU, MARRON, VIOLET, JAUNE pour votre carte Joker");		
+				colorString = Partie.scanner.nextLine();
+			    couleur = Couleur.valueOf(colorString);
 			    
 			} catch (IllegalArgumentException e) {
 			    System.out.println("Valeur invalide !");
 			}
 		}
 		
-		while (number == 0) {
+		while (numberInt == 0) {
 			try {
-				System.out.println("Choisissez un nombre de 1 à 9 compris");		
-				number = Integer.parseInt(Partie.scanner.nextLine()); //transforme le résultat de l'input String en Int
+				System.out.println("Choisissez un nombre de 1 à 9 compris pour votre carte Joker");		
+				numberInt = Integer.parseInt(Partie.scanner.nextLine()); //transforme le résultat de l'input String en Int
 				
-				if(number < 1 || number > Number.values().length-1) {
+				if(numberInt < 1 || numberInt > Number.values().length-1) {
 					System.out.println("Valeur invalide !");
-					number = 0;
+					numberInt = 0;
 				}
 			} catch (Exception e) {
 				System.out.println("Valeur invalide !");
 			}			
 		}
 		
-		
+		Number number = Number.values()[numberInt-1];
 		return new Object[] {number, couleur};
 	}
 	

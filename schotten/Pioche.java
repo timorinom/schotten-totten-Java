@@ -2,9 +2,9 @@ package schotten;
 import java.util.*;
 
 public class Pioche {
-	private LinkedList<Carte> piocheClan;
-	public static final int nCartes=Number.values().length*Couleur.values().length+ 10;
-	private LinkedList<Carte> piocheTactique;
+	private static LinkedList<Carte> piocheClan;
+	public static final int nCartes=Number.values().length*Couleur.values().length+ 9; //nombre de carte Totale
+	private static LinkedList<Carte> piocheTactique;
 	
 	public Pioche() {
 		this.piocheClan= new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteClan comme un type de LinkedList directement
@@ -17,8 +17,65 @@ public class Pioche {
 				this.piocheClan.add(carte);
 			}
 		}
-		this.piocheTactique=new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteTactique comme un type de LinkedList directement
-		///Carte carte = new CarteTactique ///Creation et ajout de chaque carte tactique!!!!!!!
+		
+		
+		this.piocheTactique=new LinkedList<Carte>();
+		
+		Carte carte = new TactiqueEspion();
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueJoker();
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiquePorteBouclier();
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueEffetBorne(false);
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueEffetBorne(true);
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueBanshee();
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueStratege();
+		this.piocheTactique.add(carte);
+		
+		carte = new TactiqueTraitre();
+		this.piocheTactique.add(carte);
+		
+		carte = new ChasseurDeTete();
+		this.piocheTactique.add(carte);
+		//Ok c'est bon il  ya les 9.
+		
+		shuffle();
+		return;
+		
 	}
 	
+	
+	//vérification avant effectuer par le joueur pour s'assurer qu'il y a encore des cartes dans la pioche.
+	public static Carte getCarteClan() {
+		return piocheClan.pollLast();
+	}
+	
+	//vérification avant effectuer par le joueur pour s'assurer qu'il y a encore des cartes dans la pioche.
+	public static Carte getCarteTactique() {
+		return piocheClan.pollLast();
+	}
+	
+	public static boolean isPiocheClanEmpty() {
+		return piocheClan.size() == 0;
+	}
+	
+	public static boolean isPiocheTactiqueEmpty() {
+		return piocheTactique.size() == 0;
+	}
+	
+	public static void shuffle() {
+		Collections.shuffle(piocheClan);
+		Collections.shuffle(piocheTactique);
+		return;
+	}
 }
