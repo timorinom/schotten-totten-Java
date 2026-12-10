@@ -2,6 +2,12 @@ package schotten;
 
 public class TactiqueBanshee extends TactiqueRuse {
 
+	
+	@Override
+	public void afficherCarte() {
+		System.out.print("[Banshee] ");
+	}
+	
 	@Override
 	public void Tactique(Joueur j) {
 		if(j.getJoueur1or2()) System.out.println("Joueur 1 : ");
@@ -9,13 +15,13 @@ public class TactiqueBanshee extends TactiqueRuse {
 		
 		boolean detruit = false;
 
-		while(detruit) {
+		while(!detruit) {
 			try {
 				
-				System.out.print("Choisissez quelle Borne de l'adversaire vous voulez modifier (choisir une borne ou il y a déjà une de ses cartes, entrez sa position");
+				System.out.println("Choisissez quelle Borne de l'adversaire vous voulez modifier (choisir une borne ou il y a déjà une de ses cartes, entrez sa position");
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
-				if(!borne.isBornEmpty(!j.getJoueur1or2())) {
+				if(!borne.isBornEmpty(!j.getJoueur1or2()) && !borne.getBorneWon()) {
 					System.out.println("Si vous souhaitez supprimer une Carte Tactique Effet Borne, tapez '1', sinon tapez '2'");
 					int choix = Integer.parseInt(Partie.scanner.nextLine());
 					if(choix == 2) {
@@ -34,7 +40,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 					}
 					
 				}
-				else System.out.println("Aucune de vos cartes se trouvent dans cette borne");
+				else System.out.println("Aucune de ses cartes se trouvent dans cette borne ou la borne est déjà remportée.");
 				
 			} catch (Exception e) {
 				if(e.getMessage() != null) System.out.println(e.getMessage());

@@ -209,4 +209,13 @@ public class Borne {
 		if(j1or2) return this.listJoueur1.size() == 0;
 		else return this.listJoueur2.size()==0;
 	}
+
+	public int sizeListJoueurOfBorne(boolean j1or2) {
+		if(j1or2) return listJoueur1.size();
+		else return listJoueur2.size(); 
+	}
+
+	public int sizeListTactiqueEffetBorne() {
+		return listTactiqueEffetBorne.size();
+	}
 }

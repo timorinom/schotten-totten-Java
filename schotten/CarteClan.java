@@ -18,4 +18,9 @@ public class CarteClan extends Carte {
 	public Number getNumber() {
 		return this.num;
 	}
+	
+	@Override
+	public void afficherCarte() {
+		System.out.print("[" + this.num + " | " + this.couleur + "] ");
+	}
 }

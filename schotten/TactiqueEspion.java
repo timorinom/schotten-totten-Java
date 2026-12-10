@@ -2,6 +2,10 @@ package schotten;
 
 public class TactiqueEspion extends Carte implements TroupesElites{
 
+	@Override
+	public void afficherCarte() {
+		System.out.print("[7 | *] ");
+	}
 	
 	public TactiqueEspion() {
 		super(true);

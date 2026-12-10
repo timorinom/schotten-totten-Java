@@ -16,13 +16,45 @@ public class Frontiere {
 		return;
 	}
 	
+	public static void afficherBorne() {
+		System.out.println("Affichage de l'ensemble du plateau de jeu :");
+		for(int i=0; i< listBorne.size(); i++) {
+			System.out.println("Borne numero " + i + " :");
+			if(listBorne.get(i).sizeListJoueurOfBorne(true) != 0) {
+				System.out.print("J1 : ");
+				for(int j =0; j< listBorne.get(i).sizeListJoueurOfBorne(true); j++) {
+					listBorne.get(i).getCarteListJoueur(true, j).afficherCarte();
+				}
+			}
+			
+			if(listBorne.get(i).sizeListTactiqueEffetBorne() != 0) {
+				System.out.println("");
+				System.out.print("Effet sur la Borne : ");
+				
+				for(int k = 0; k<listBorne.get(i).sizeListTactiqueEffetBorne(); k++) {
+					listBorne.get(i).getCarteTactiqueEffetBorne(k).afficherCarte();
+				}
+			}
+			
+			if(listBorne.get(i).sizeListJoueurOfBorne(false) != 0) {
+				System.out.println("");
+				System.out.print("J2 : ");
+				for(int j=0; j<listBorne.get(i).sizeListJoueurOfBorne(false); j++) {
+					listBorne.get(i).getCarteListJoueur(false, j).afficherCarte();
+				}
+			}
+			
+			System.out.println("");
+		}
+	}
+	
 	public static void checkEnd() {
 		int scoreJoueur1 = 0;
 		int scoreJoueur2 = 0;
 		int nombreDeBornePossedeALaSuiteJ1 = 0;
 		int nombreDeBornePossedeALaSuiteJ2 = 0;
 		
-		for(int i=0; i<= scoreCount.length; i++) {
+		for(int i=0; i< scoreCount.length; i++) {
 			if(scoreCount[i] == 1 && nombreDeBornePossedeALaSuiteJ2 < 3) {
 				nombreDeBornePossedeALaSuiteJ2 = 0;
 				nombreDeBornePossedeALaSuiteJ1 ++;

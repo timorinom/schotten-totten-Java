@@ -19,10 +19,22 @@ public class Joueur {
 			this.listCartes.add(Pioche.getCarteClan());
 		}
 	}
-
 	
-	public void removeCarteFromListCartes(int numCarte) {
-		this.listCartes.remove(numCarte-1);
+	public Carte getCarte(int index) {
+		return this.listCartes.get(index);
+	}
+	
+	public void afficherMain() {
+		System.out.println("Votre main est composé de : ");
+		for(int i = 0; i<this.listCartes.size(); i++) {
+			System.out.print(i + ".");
+			this.listCartes.get(i).afficherCarte();
+		}
+		System.out.println("");
+	}
+	
+	public void removeCarteFromListCartes(Carte carte) {
+		this.listCartes.remove(carte);
 	}
 	
 	//verifier en amont (dans la méthode qui appelle celle-ci) si la pioche n'est pas déjà vide.
@@ -40,6 +52,7 @@ public class Joueur {
 	}
 
 	public void jouer(Joueur adversaire) {
+		Frontiere.afficherBorne();
 		System.out.print("Tour de Joueur ");
 		if(this.getJoueur1or2()) System.out.println("1 de jouer :");
 		else System.out.println("2 de jouer : ");
@@ -47,9 +60,15 @@ public class Joueur {
 		int i = 0;
 		while(i < 1) {
 			try {
+				this.afficherMain();
+				
 				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main)");
 				int choix = Integer.parseInt(Partie.scanner.nextLine());
 				Carte carteChoisi = listCartes.get(choix);
+				
+				System.out.print("Vous avez choisi : ");
+				carteChoisi.afficherCarte();
+				System.out.println("");
 				
 				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
 				if(!carteChoisi.getIsTactique() || carteChoisi instanceof TroupesElites) { 
@@ -63,7 +82,7 @@ public class Joueur {
 					
 					borne.addCarteToListCarte(this.getJoueur1or2(), carteChoisi); // on pose la carte
 					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
-					this.removeCarteFromListCartes(choix);
+					this.removeCarteFromListCartes(carteChoisi);
 					i+=1;
 				}
 				else if(carteChoisi instanceof TactiqueEffetBorne) {
@@ -75,12 +94,12 @@ public class Joueur {
 					if(borne.getBorneWon()) throw new Exception("Borne déjà pleine"); //si la borne est déjà gagné, on ne peut plus la modifier.
 					
 					borne.addCarteToListTactiqueEffetBorne((TactiqueEffetBorne) carteChoisi);
-					this.removeCarteFromListCartes(choix);
+					this.removeCarteFromListCartes(carteChoisi);
 					i+=1;
 				}
 				else {//il ne nous reste plus que les cartes tactiques ruses comme choix possible.
 					((TactiqueRuse) carteChoisi).Tactique(this);
-					this.removeCarteFromListCartes(choix);
+					this.removeCarteFromListCartes(carteChoisi);
 					i+=1;
 				}
 					

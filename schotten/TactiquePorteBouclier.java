@@ -2,6 +2,10 @@ package schotten;
 
 public class TactiquePorteBouclier extends Carte implements TroupesElites {
 
+	@Override
+	public void afficherCarte() {
+		System.out.print("[1/2/3 | *] ");
+	}
 	
 	public TactiquePorteBouclier() {
 		super(true);

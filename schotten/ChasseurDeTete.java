@@ -3,6 +3,12 @@ package schotten;
 
 public class ChasseurDeTete extends TactiqueRuse {
 	
+	
+	@Override
+	public void afficherCarte() {
+		System.out.print("[Chasseur de tête] ");
+	}
+	
 	@Override
 	public void Tactique(Joueur j) {
 		
@@ -14,7 +20,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 		{
 			try {
 				if(!Pioche.isPiocheClanEmpty() && !Pioche.isPiocheTactiqueEmpty()) {
-					System.out.print("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
+					System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
 					String choix = Partie.scanner.nextLine(); 
 					if(choix == "clan") { 
 						j.piocher(true); //true pour la pioche clan
@@ -49,7 +55,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 				
 				System.out.println("Indiqué l'entier de l'indice de la carte que vous voulez défausser (de 1 à votre nombre maximum de carte).");
 				int choix = Integer.getInteger(Partie.scanner.nextLine());
-				j.removeCarteFromListCartes(choix);
+				j.removeCarteFromListCartes(j.getCarte(choix));
 				i+=1;
 			} catch (Exception e) {
 				System.out.println("Valeurs incorrect ! Attendu : un nombre entier");

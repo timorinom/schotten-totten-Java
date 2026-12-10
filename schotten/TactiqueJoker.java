@@ -1,7 +1,11 @@
 package schotten;
 
 public class TactiqueJoker extends Carte implements TroupesElites{
-
+	
+	@Override
+	public void afficherCarte() {
+		System.out.print("[* | *] ");
+	}
 	
 	public TactiqueJoker() {
 		super(true);

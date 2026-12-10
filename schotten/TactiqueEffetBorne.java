@@ -11,4 +11,10 @@ public class TactiqueEffetBorne extends Carte {
 	public boolean getIsColinMaillard() {
 		return this.isColinMaillard;
 	}
+	
+	@Override
+	public void afficherCarte() {
+		if(this.isColinMaillard) System.out.print("[Colin-Maillard] ");
+		else System.out.print("[Bataille de boue] ");
+	}
 }

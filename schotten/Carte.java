@@ -12,5 +12,9 @@ public class Carte {
 	}	
 	// Je ne met pas de setter car on ne peut pas modifier in game si une carte est tactique ou non.
 	
+	
+	public void afficherCarte() {
+		System.out.println("Cette fonction ne devrait pas s'afficher !");
+	}
 }
 

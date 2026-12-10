@@ -62,7 +62,7 @@ public class Pioche {
 	
 	//vérification avant effectuer par le joueur pour s'assurer qu'il y a encore des cartes dans la pioche.
 	public static Carte getCarteTactique() {
-		return piocheClan.pollLast();
+		return piocheTactique.pollLast();
 	}
 	
 	public static boolean isPiocheClanEmpty() {

@@ -3,19 +3,24 @@ package schotten;
 public class TactiqueTraitre extends TactiqueRuse{
 
 	@Override
+	public void afficherCarte() {
+		System.out.print("[Traître] ");
+	}
+	
+	@Override
 	public void Tactique(Joueur j) {
 		if(j.getJoueur1or2()) System.out.println("Joueur 1 : ");
 		else System.out.println("Joueur 2 : ");
 		
 		boolean poser = false;
 
-		while(poser) {
+		while(!poser) {
 			try {
 				
-				System.out.print("Choisissez quelle Borne adverse vous voulez modifier (choisir une borne ou il y a déjà une de ses cartes, entrez sa position");
+				System.out.println("Choisissez quelle Borne adverse vous voulez modifier (choisir une borne ou il y a déjà une de ses cartes, entrez sa position).");
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
-				if(!borne.isBornEmpty(!j.getJoueur1or2())) {
+				if(!borne.isBornEmpty(!j.getJoueur1or2()) && !borne.getBorneWon()) {
 					System.out.print("Choisissez quelle Carte Clan de cette borne vous voulez voler (entrez sa position)");
 					Carte carteToRob = borne.getCarteListJoueur(!j.getJoueur1or2(), Integer.parseInt(Partie.scanner.nextLine()));
 					
@@ -34,7 +39,7 @@ public class TactiqueTraitre extends TactiqueRuse{
 					borne.removeCarteFromListJoueur(!j.getJoueur1or2(), carteToRob); 
 					poser = true;
 				}
-				else System.out.println("Aucune de vos cartes se trouvent dans cette borne");
+				else System.out.println("Aucune de ses cartes se trouvent dans cette borne ou la borne est déjà remporté.");
 				
 			} catch (Exception e) {
 				if(e.getMessage() != null) System.out.println(e.getMessage());
