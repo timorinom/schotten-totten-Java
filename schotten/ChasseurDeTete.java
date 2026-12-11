@@ -22,12 +22,12 @@ public class ChasseurDeTete extends TactiqueRuse {
 				if(!Pioche.isPiocheClanEmpty() && !Pioche.isPiocheTactiqueEmpty()) {
 					System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
 					String choix = Partie.scanner.nextLine(); 
-					if(choix == "clan") { 
+					if(choix.equals("clan")) { 
 						j.piocher(true); //true pour la pioche clan
 						i+=1;
 					}
 					
-					else if (choix == "tactique") {
+					else if (choix.equals("tactique")) {
 						j.piocher(false); //false pour la pioche tactique
 						i+=1;
 					}
@@ -43,6 +43,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 					j.piocher(true);
 					i+=1;
 				}
+				j.afficherMain();
 			} catch (Exception e) {
 				System.out.println("Valeurs incorrect ! Attendu : 'clan' ou 'tactique' ");
 			}
@@ -52,9 +53,8 @@ public class ChasseurDeTete extends TactiqueRuse {
 		while(i<2) {
 			try {
 				if(j.isHandEmpty()) return; //si le joueur ne possède plus de carte, on considère que'il n'a pas besoin d'en défausser. 
-				
 				System.out.println("Indiqué l'entier de l'indice de la carte que vous voulez défausser (de 1 à votre nombre maximum de carte).");
-				int choix = Integer.getInteger(Partie.scanner.nextLine());
+				int choix = Integer.parseInt(Partie.scanner.nextLine());
 				j.removeCarteFromListCartes(j.getCarte(choix));
 				i+=1;
 			} catch (Exception e) {

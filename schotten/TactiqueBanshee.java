@@ -25,7 +25,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 					System.out.println("Si vous souhaitez supprimer une Carte Tactique Effet Borne, tapez '1', sinon tapez '2'");
 					int choix = Integer.parseInt(Partie.scanner.nextLine());
 					if(choix == 2) {
-						System.out.print("Choisissez quelle Carte (Clan ou Tactique) de cette borne vous voulez supprimer (entrez sa position)");
+						System.out.println("Choisissez quelle Carte (Clan ou Tactique) de cette borne vous voulez supprimer (entrez sa position)");
 						Carte carteToDestroy = borne.getCarteListJoueur(!j.getJoueur1or2(), Integer.parseInt(Partie.scanner.nextLine()));
 						
 						borne.removeCarteFromListJoueur(!j.getJoueur1or2(), carteToDestroy);

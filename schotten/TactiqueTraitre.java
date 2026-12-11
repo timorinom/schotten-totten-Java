@@ -21,7 +21,7 @@ public class TactiqueTraitre extends TactiqueRuse{
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
 				if(!borne.isBornEmpty(!j.getJoueur1or2()) && !borne.getBorneWon()) {
-					System.out.print("Choisissez quelle Carte Clan de cette borne vous voulez voler (entrez sa position)");
+					System.out.println("Choisissez quelle Carte Clan de cette borne vous voulez voler (entrez sa position).");
 					Carte carteToRob = borne.getCarteListJoueur(!j.getJoueur1or2(), Integer.parseInt(Partie.scanner.nextLine()));
 					
 					if(carteToRob.getIsTactique()) throw new Exception("Vous ne pouvez pas choisir une carte Tactique, uniquement une Carte Clan");

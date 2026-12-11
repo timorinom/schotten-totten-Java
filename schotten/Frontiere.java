@@ -4,47 +4,29 @@ import java.util.*;
 
 public class Frontiere {
 	private static ArrayList<Borne> listBorne;
-	private static int[] scoreCount; /*0=borneLibre, 1=Joueur1WinBorne, 2=Joueur2WinBorne*/
+	private static String[] scoreCount; /*null=borneLibre, "Joueur 1"=Joueur1WinBorne, "Joueur 2"=Joueur2WinBorne*/
 	
 	public static void createBorne() {
 		listBorne = new ArrayList<Borne>();
 		for(int i=0; i<9; i++) {
 			listBorne.add(new Borne());
 		}
-		scoreCount = new int[15];
-		Arrays.fill(scoreCount, 0); //on remplit les cases du tableau de 0, aucun des 2 joueurs n'a gagné cette case encore.
+		scoreCount = new String[15];
+		Arrays.fill(scoreCount, null); //on remplit les cases du tableau de null, aucun des 2 joueurs n'a gagné de case encore.
 		return;
 	}
 	
 	public static void afficherBorne() {
 		System.out.println("Affichage de l'ensemble du plateau de jeu :");
+		
 		for(int i=0; i< listBorne.size(); i++) {
-			System.out.println("Borne numero " + i + " :");
-			if(listBorne.get(i).sizeListJoueurOfBorne(true) != 0) {
-				System.out.print("J1 : ");
-				for(int j =0; j< listBorne.get(i).sizeListJoueurOfBorne(true); j++) {
-					listBorne.get(i).getCarteListJoueur(true, j).afficherCarte();
-				}
-			}
 			
-			if(listBorne.get(i).sizeListTactiqueEffetBorne() != 0) {
-				System.out.println("");
-				System.out.print("Effet sur la Borne : ");
-				
-				for(int k = 0; k<listBorne.get(i).sizeListTactiqueEffetBorne(); k++) {
-					listBorne.get(i).getCarteTactiqueEffetBorne(k).afficherCarte();
-				}
-			}
+			System.out.print("Borne " + i + " : ");
 			
-			if(listBorne.get(i).sizeListJoueurOfBorne(false) != 0) {
-				System.out.println("");
-				System.out.print("J2 : ");
-				for(int j=0; j<listBorne.get(i).sizeListJoueurOfBorne(false); j++) {
-					listBorne.get(i).getCarteListJoueur(false, j).afficherCarte();
-				}
-			}
+			if(listBorne.get(i).getBorneWon()) System.out.println("Borne remporté par : " + scoreCount[i]);			
+			else System.out.println("");
 			
-			System.out.println("");
+			listBorne.get(i).afficherBorne();
 		}
 	}
 	
@@ -55,12 +37,12 @@ public class Frontiere {
 		int nombreDeBornePossedeALaSuiteJ2 = 0;
 		
 		for(int i=0; i< scoreCount.length; i++) {
-			if(scoreCount[i] == 1 && nombreDeBornePossedeALaSuiteJ2 < 3) {
+			if(scoreCount[i].equals("Joueur 1") && nombreDeBornePossedeALaSuiteJ2 < 3) {
 				nombreDeBornePossedeALaSuiteJ2 = 0;
 				nombreDeBornePossedeALaSuiteJ1 ++;
 				scoreJoueur1 ++;
 			}
-			else if(scoreCount[i] == 2 && nombreDeBornePossedeALaSuiteJ1 < 3) {
+			else if(scoreCount[i].equals("Joueur 2") && nombreDeBornePossedeALaSuiteJ1 < 3) {
 				nombreDeBornePossedeALaSuiteJ1 = 0;
 				nombreDeBornePossedeALaSuiteJ2 ++;
 				scoreJoueur2++;
@@ -84,8 +66,10 @@ public class Frontiere {
 	public static void setScoreCount(Borne borne, boolean priority) {
 		int positionBorne = listBorne.indexOf(borne);
 		
-		if(priority) scoreCount[positionBorne] = 1;
-		else scoreCount[positionBorne] = 2;
+		if(priority) scoreCount[positionBorne] = "Joueur 1";
+		else scoreCount[positionBorne] = "Joueur 2";
+		
+		System.out.println("La borne " + positionBorne + " a été remporté par " + scoreCount[positionBorne]);
 		
 		checkEnd();
 		

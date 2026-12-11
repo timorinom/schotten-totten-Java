@@ -67,7 +67,7 @@ public class Borne {
 		
 		for(Carte carte : listJoueur2) {
 			if(carte.getIsTactique()) {
-				System.out.println("Joueur 1");
+				System.out.println("Joueur 2");
 				Object[] newValueCarte = ((TroupesElites) carte).tactique();
 				listJoueur2.add(new CarteClan( ((Number) newValueCarte[0]) , ((Couleur) newValueCarte[1]) ) );
 				listJoueur2.remove(carte);
@@ -143,7 +143,7 @@ public class Borne {
 	
 	public boolean couleur(ArrayList<Carte> listCartes) {	
 		
-		for(int i=1; i<=listCartes.size(); i++)
+		for(int i=1; i<listCartes.size(); i++)
 		{
 			//toutes les cartes sont de types CarteClan car les tactiques sont modifiées avant dans la fonction qui appelle celle-ci.
 			
@@ -159,7 +159,7 @@ public class Borne {
 	
 	public boolean brelan(ArrayList<Carte> listCartes) {
 		
-		for(int i=1; i<=listCartes.size(); i++)
+		for(int i=1; i<listCartes.size(); i++)
 		{
 			//toutes les cartes sont de types CarteClan car les tactiques sont modifiées avant dans la fonction qui appelle celle-ci.
 			//pour chaque Carte dans la listCartes, on compare le nombre actuelle avec le nombre de la carte précédente
@@ -210,12 +210,34 @@ public class Borne {
 		else return this.listJoueur2.size()==0;
 	}
 
-	public int sizeListJoueurOfBorne(boolean j1or2) {
-		if(j1or2) return listJoueur1.size();
-		else return listJoueur2.size(); 
-	}
 
-	public int sizeListTactiqueEffetBorne() {
-		return listTactiqueEffetBorne.size();
+	
+	
+	public void afficherBorne() {
+		
+		System.out.print("J1 : ");
+		for(int i =0; i< this.listJoueur1.size(); i++) {
+			this.listJoueur1.get(i).afficherCarte();
+		}
+	
+		System.out.println("");
+			
+		System.out.print("Effet sur la Borne : ");
+	
+		for(int i = 0; i < this.listTactiqueEffetBorne.size(); i++) {
+			this.listTactiqueEffetBorne.get(i).afficherCarte();
+		}
+		
+		
+		System.out.println("");
+			
+		System.out.print("J2 : ");
+		
+		for(int i =0; i< this.listJoueur2.size(); i++) {
+			this.listJoueur2.get(i).afficherCarte();
+		}
+		System.out.println("");
+	
+		
 	}
 }

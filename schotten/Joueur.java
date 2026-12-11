@@ -58,13 +58,14 @@ public class Joueur {
 		else System.out.println("2 de jouer : ");
 		
 		int i = 0;
+		Carte carteChoisi = null;
 		while(i < 1) {
 			try {
 				this.afficherMain();
 				
-				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main)");
+				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main).");
 				int choix = Integer.parseInt(Partie.scanner.nextLine());
-				Carte carteChoisi = listCartes.get(choix);
+				carteChoisi = listCartes.get(choix);
 				
 				System.out.print("Vous avez choisi : ");
 				carteChoisi.afficherCarte();
@@ -105,29 +106,40 @@ public class Joueur {
 					
 			} catch (Exception e) {
 				System.out.println(e.getMessage());
-				System.out.println("Valeur incorrect !");
+				System.out.println("Valeur incorrect ! (dans script Joueur)");
 				// TODO: handle exception
 			}			
 		}		
-	
+
 		i=0;
-		while(i<1) {
+		while(i<1 && !(carteChoisi instanceof ChasseurDeTete)) {
 			try {
-				System.out.println("Carte posé, dans quelle pioche souhaitez vous piocher ? ('clan' ou 'tactique').");
-				String choix = Partie.scanner.nextLine();
-				if(choix.equals("clan")) {
-					this.piocher(true);
+				if(!Pioche.isPiocheClanEmpty() && !Pioche.isPiocheTactiqueEmpty()) {
+					System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
+					String choix = Partie.scanner.nextLine(); 
+					if(choix.equals("clan")) { 
+						piocher(true); //true pour la pioche clan
+						i+=1;
+					}
+					
+					else if (choix.equals("tactique")) {
+						piocher(false); //false pour la pioche tactique
+						i+=1;
+					}
+				}
+				else if(Pioche.isPiocheClanEmpty() && Pioche.isPiocheTactiqueEmpty()) System.out.println("Malheureusement toutes les pioches sont vides, néanmoins vous êtes obligés de défausser 2 cartes.");
+				else if(Pioche.isPiocheClanEmpty()) {
+					System.out.println("Il n'y a plus de carte dans la pioche Clan, vous piochez donc automatiquement uen carte Tactique.");
+					piocher(false);
 					i+=1;
 				}
-				else if(choix.equals("tactique")) {
-					this.piocher(false);
+				else {
+					System.out.println("Il n'ya plus de carte tactique dans la pioche tactique, vous piochez donc automatiquement une carte Clan.");
+					piocher(true);
 					i+=1;
 				}
-				else throw new Exception();
-				
 			} catch (Exception e) {
-				if(e.getMessage() != null) System.out.println(e.getMessage());
-				System.out.println("Valeur incorrect !");
+				System.out.println("Valeurs incorrect ! Attendu : 'clan' ou 'tactique' ");
 			}
 		}
 		

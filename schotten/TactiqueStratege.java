@@ -21,7 +21,7 @@ public class TactiqueStratege extends TactiqueRuse {
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
 				if(!borne.isBornEmpty(j.getJoueur1or2()) && !borne.getBorneWon()) {
-					System.out.print("Choisissez quelle Carte Clan de cette borne vous voulez modifier (entrez sa position)");
+					System.out.println("Choisissez quelle Carte Clan de cette borne vous voulez modifier (entrez sa position).");
 					Carte carteToMove = borne.getCarteListJoueur(j.getJoueur1or2(), Integer.parseInt(Partie.scanner.nextLine()));
 					
 					if(carteToMove.getIsTactique()) throw new Exception("Vous ne pouvez pas choisir une carte Tactique, uniquement une Carte Clan");

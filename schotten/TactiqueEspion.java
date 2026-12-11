@@ -22,7 +22,7 @@ public class TactiqueEspion extends Carte implements TroupesElites{
 			try {
 				System.out.println("Choisissez une couleur parmi : ROUGE, VERT, BLEU, MARRON, VIOLET, JAUNE pour votre carte Espion");		
 				colorString = Partie.scanner.nextLine();
-			    couleur = Couleur.valueOf(colorString);
+			    couleur = Couleur.valueOf(colorString.trim().toUpperCase());
 			    
 			} catch (IllegalArgumentException e) {
 			    System.out.println("Valeur invalide !");
