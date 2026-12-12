@@ -8,12 +8,12 @@ public class Partie {
 	private static ArrayList<Joueur> joueurs;
 	private static boolean withTactique;
 	
-	//pas encore rajouter pour le moment
-	private static boolean withVariante;
-	
 	public static Scanner scanner = new Scanner(System.in);
 	
-	private static void createPartie() {		int i = 0;
+	private static void createPartie() {		boolean withVariante = false;
+		
+		
+		int i = 0;
 		while(i<1) {
 			try {
 				System.out.println("Bonjour et bienvenu pour cette partie de Shotten Totten réalisé en java");
@@ -23,13 +23,15 @@ public class Partie {
 		        nbOfBot = Integer.parseInt(scanner.nextLine());
 		        if(nbOfBot < 0 || nbOfBot > 2) throw new Exception();
 		        
+		        
+		        
 		        System.out.println("Souhaitez vous jouer avec les cartes Tactiques ? ('oui' ou 'non')");
 		        String withTactiqueString = scanner.nextLine();
 		        if(withTactiqueString.equals("oui")) withTactique = true;
 		        else if(withTactiqueString.equals("non")) withTactique = false;
 		        else throw new Exception();
 		        
-		        
+		         
 		        System.out.println("Souhaitez vous jouer avec les variantes créé spécialement pour vous ? ('oui' ou 'non')");
 		        String withVarianteString = scanner.nextLine();
 		        if(withVarianteString.equals("oui")) withVariante = true;
@@ -43,7 +45,7 @@ public class Partie {
 				System.out.println("Valeurs incorrect ! Recommencez !");
 				}
 		}
-		Pioche.createPioches();
+		Pioche.createPioches(withVariante);
 		
 		joueurs = new ArrayList<Joueur>();
 		switch (nbOfBot) {

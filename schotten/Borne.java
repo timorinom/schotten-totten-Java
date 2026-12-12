@@ -255,4 +255,11 @@ public class Borne {
 	
 		
 	}
+
+	public void inverseListCard() {
+		ArrayList<Carte> tempList = this.listJoueur1;
+		this.listJoueur1 = this.listJoueur2;
+		this.listJoueur2 = tempList;
+		return;
+	}
 }

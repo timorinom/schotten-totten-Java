@@ -5,7 +5,7 @@ public class TactiqueEffetBorne extends Carte {
 	
 	public TactiqueEffetBorne(boolean isColinMaillard) {
 		super(true);
-		this.isColinMaillard= isColinMaillard;	
+		this.isColinMaillard= isColinMaillard;
 	}
 	
 	public boolean getIsColinMaillard() {

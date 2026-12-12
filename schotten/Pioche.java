@@ -6,7 +6,7 @@ public class Pioche {
 	public static final int nCartes=Number.values().length*Couleur.values().length+ 9; //nombre de carte Totale
 	private static LinkedList<Carte> piocheTactique;
 	
-	public static void createPioches() {
+	public static void createPioches(boolean withVariante) {
 		piocheClan= new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteClan comme un type de LinkedList directement
 		Number[] n=Number.values(); // ici values renvoie un tableau de Number
 		Couleur[] c=Couleur.values(); // ici values renvoie un tableau de Couleur
@@ -18,40 +18,38 @@ public class Pioche {
 			}
 		}
 		
-		
 		piocheTactique=new LinkedList<Carte>();
+		if(Partie.isPlayingWithTactique()) {
+			
+			piocheTactique.add(new TactiqueEspion());
+			
+			piocheTactique.add(new TactiqueJoker());
+			
+			piocheTactique.add(new TactiqueJoker());
+			
+			piocheTactique.add(new TactiquePorteBouclier());
+			
+			piocheTactique.add(new TactiqueEffetBorne(false));
+			
+			piocheTactique.add(new TactiqueEffetBorne(true));
+			
+			piocheTactique.add(new TactiqueBanshee());
+			
+			piocheTactique.add(new TactiqueStratege());
+			
+			piocheTactique.add(new TactiqueTraitre());
+			
+			piocheTactique.add(new ChasseurDeTete());
+		}
+		if(withVariante) {
+			piocheTactique.add(new VarianteSukuna());
+			
+			//piocheTactique.add(new VarianteSparrow());
+			
+			//piocheTactique.add(new VarianteAegis()); //chiant car foncitonne comme tactique effet borne
+		}
 		
-		Carte carte = new TactiqueEspion();
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueJoker();
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueJoker();
-		piocheTactique.add(carte);
-		
-		carte = new TactiquePorteBouclier();
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueEffetBorne(false);
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueEffetBorne(true);
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueBanshee();
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueStratege();
-		piocheTactique.add(carte);
-		
-		carte = new TactiqueTraitre();
-		piocheTactique.add(carte);
-		
-		carte = new ChasseurDeTete();
-		piocheTactique.add(carte);
-		//Ok c'est bon il  ya les 9.
-		
+
 		shuffle();
 		return;
 		

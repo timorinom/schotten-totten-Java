@@ -38,7 +38,7 @@ public class TactiqueStratege extends TactiqueRuse {
 					newBorne.isWon(j);
 					poser = true;
 				}
-				else System.out.println("Aucune de vos cartes se trouvent dans cette borne ou cette borne a déjà été remportée.");
+				else throw new Exception("Aucune de vos cartes se trouvent dans cette borne ou cette borne a déjà été remportée.");
 				
 			} catch (Exception e) {
 				if(e.getMessage() != null) System.out.println(e.getMessage());

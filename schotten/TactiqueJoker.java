@@ -1,5 +1,7 @@
 package schotten;
 
+import javax.swing.DefaultRowSorter;
+
 public class TactiqueJoker extends Carte implements TroupesElites{
 	
 	@Override
@@ -36,10 +38,11 @@ public class TactiqueJoker extends Carte implements TroupesElites{
 				numberInt = Integer.parseInt(Partie.scanner.nextLine()); //transforme le résultat de l'input String en Int
 				
 				if(numberInt < 1 || numberInt > Number.values().length) {
-					System.out.println("Valeur invalide !");
 					numberInt = 0;
+					throw new Exception("le nombre choisit doit être entre 1 et 9");
 				}
 			} catch (Exception e) {
+				if(e.getMessage() != null) System.out.println(e.getMessage());
 				System.out.println("Valeur invalide !");
 			}			
 		}

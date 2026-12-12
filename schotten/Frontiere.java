@@ -141,4 +141,8 @@ public class Frontiere {
 		}
 		return false;
 	}
+
+	public static void addNewBorne() {
+		listBorne.add(new Borne());
+	}
 }

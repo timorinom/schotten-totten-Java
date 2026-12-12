@@ -1,6 +1,8 @@
 
 package schotten;
 
+import java.security.DrbgParameters.NextBytes;
+
 public class ChasseurDeTete extends TactiqueRuse {
 	
 	
@@ -33,6 +35,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 						j.piocher(false); //false pour la pioche tactique
 						i+=1;
 					}
+					else throw new Exception("Choix incorrect : 'clan' ou 'tactique'");
 				}
 				else if(Pioche.isPiocheClanEmpty() && Pioche.isPiocheTactiqueEmpty()) System.out.println("Malheureusement toutes les pioches sont vides, néanmoins vous êtes obligés de défausser 2 cartes.");
 				else if(Pioche.isPiocheClanEmpty()) {
@@ -47,6 +50,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 				}
 				j.afficherMain();
 			} catch (Exception e) {
+				if(e.getMessage() != null) System.out.println(e.getMessage());
 				System.out.println("Valeurs incorrect ! Attendu : 'clan' ou 'tactique' ");
 			}
 		}

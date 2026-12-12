@@ -58,7 +58,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 					
 					
 				}
-				else System.out.println("Aucune de ses cartes se trouvent dans cette borne ou la borne est déjà remportée.");
+				else throw new Exception("Aucune de ses cartes se trouvent dans cette borne ou la borne est déjà remportée.");
 				
 			} catch (Exception e) {
 				if(e.getMessage() != null) System.out.println(e.getMessage());

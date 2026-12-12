@@ -36,10 +36,12 @@ public class TactiquePorteBouclier extends Carte implements TroupesElites {
 				numberInt = Integer.parseInt(Partie.scanner.nextLine()); //transforme le résultat de l'input String en Int
 				
 				if(numberInt < 1 || numberInt > 3) {
-					System.out.println("Valeur invalide !");
+					
 					numberInt = 0;
+					throw new Exception("Le nombre doit être choisi parmi 1, 2, ou 3.");
 				}
 			} catch (Exception e) {
+				if(e.getMessage() != null) System.out.println(e.getMessage());
 				System.out.println("Valeur invalide !");
 			}			
 		}
