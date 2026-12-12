@@ -58,6 +58,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 				int choix = Integer.parseInt(Partie.scanner.nextLine());
 				j.removeCarteFromListCartes(j.getCarte(choix));
 				i+=1;
+				j.afficherMain();
 			} catch (Exception e) {
 				System.out.println("Valeurs incorrect ! Attendu : un nombre entier");
 			}
@@ -68,7 +69,7 @@ public class ChasseurDeTete extends TactiqueRuse {
 	}
 
 	@Override
-	public boolean canBePlay(Joueur j) {
+	public boolean canBePlayed(Joueur j) {
 		return true; //le chasseur de t^te peut toujours être joué, même si il n'y a plus de carte à piocher, ni a défausser (ce n'est pas apréciser dans les règles, c'est une décision arbitraire).
 	}
 }

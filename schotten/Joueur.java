@@ -4,6 +4,8 @@ import java.util.*;
 
 public class Joueur {
 	private boolean numJoueur; //true = joueur1, false = joueur2
+	private boolean hasPlayedJoker;
+	private int nbTactiquePlayed;
 	private ArrayList<Carte> listCartes;
 	//private boolean bot=false;//A ENLEVER POST-PHASE DE TEST
 	private static final int MAX_BOT_ATTEMPTS = 50;
@@ -11,6 +13,8 @@ public class Joueur {
 	public Joueur(boolean j1or2) {
 		this.numJoueur = j1or2;
 		this.listCartes = new ArrayList<Carte>();
+		this.hasPlayedJoker = false;
+		this.nbTactiquePlayed = 0;
 		
 		int nbHandCard = 6; //sans les cartes tactiques.
 		if(Partie.isPlayingWithTactique())  nbHandCard = 7; //7 cartes par joueur avec les cartes Tactiques
@@ -136,12 +140,18 @@ public class Joueur {
 			System.out.println("Main vide, le tour est passé.");
 			return false;
 		}
+		
 
 		Carte carteChoisie = null;
 		boolean aJoue = false;
 		boolean passe = false;
 		boolean hasPioche = false;
 		int essais = 0;
+		
+		if(!this.peutPoserCarte()) {
+			System.out.println("Vous ne pouvez jouez aucune de vos carte actuellement");
+			passe = true;
+		}
 
 		while(!aJoue && !passe) {
 			try {
@@ -162,13 +172,20 @@ public class Joueur {
 					continue;
 				}
 				//il faudrait égalemetn que le joueur puisse jouer une carte (imaginons que toutes ses bornes soient pleines de sont côté, il ne peut donc plus jouer de carteClan.
-				else if(carteChoisie instanceof TactiqueRuse) {
-					if(!((TactiqueRuse) carteChoisie).canBePlay(this)) throw new Exception("Cette carte tactique ne peut pas être joué actuellement");
-				}
+				else if(carteChoisie instanceof TactiqueRuse && !((TactiqueRuse) carteChoisie).canBePlayed(this)) throw new Exception("Cette carte tactique ne peut pas être joué actuellement");
+				
+				else if(carteChoisie instanceof TactiqueJoker && hasPlayedJoker) throw new Exception("Vous avez déjà joué une carte Joker, vous ne pouvez pas en jouer plus d'une par partie.");
 
+				if(carteChoisie.getIsTactique()) {
+					if(this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) throw new Exception("Vous ne pouvez pas jouer plus de 1 carte Tactique de plus que votre adversaire. Nombre joué actuellement : " + this.nbTactiquePlayed);
+					
+					this.nbTactiquePlayed +=1;
+				}
+				
 				System.out.print("Carte choisie : ");
 				carteChoisie.afficherCarte();
 				System.out.println("");
+				
 
 				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
 				if(!carteChoisie.getIsTactique() || carteChoisie instanceof TroupesElites) {
@@ -181,6 +198,7 @@ public class Joueur {
 					borne.addCarteToListCarte(this.numJoueur, carteChoisie); // on pose la carte
 					this.removeCarteFromListCartes(carteChoisie);
 					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
+					if(carteChoisie instanceof TactiqueJoker) hasPlayedJoker = true;
 					aJoue = true;
 				}
 				else if(carteChoisie instanceof TactiqueEffetBorne) {
@@ -220,4 +238,23 @@ public class Joueur {
 		if(this.numJoueur) System.out.print("\u001B[1mJoueur 1 \u001B[0m");
 		else System.out.print("\u001B[1mJoueur 2 \u001B[0m");
 	}
+
+	private boolean peutPoserCarte() {
+		for(Carte carte : listCartes) {
+			//si la carte est tactique, mais que l'on a joué plus de carte tactique que l'adversaire, ou si la carte est un Joker ET que l'on en a déjà joué un, alors on ne peut pas jouer cette carte. 
+			if((carte.getIsTactique() && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) || (carte instanceof TactiqueJoker && this.hasPlayedJoker)) {
+				continue;
+			}
+			if(carte.canBePlayed(this)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+
+	public int getNbTactiquePlayed() {
+		return this.nbTactiquePlayed;
+	}
+
 }

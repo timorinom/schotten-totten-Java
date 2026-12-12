@@ -8,5 +8,4 @@ public abstract class TactiqueRuse extends Carte {
 	
 	public abstract void Tactique(Joueur j);
 	
-	public abstract boolean canBePlay(Joueur j);
 }

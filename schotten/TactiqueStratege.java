@@ -50,7 +50,7 @@ public class TactiqueStratege extends TactiqueRuse {
 	}
 
 	@Override
-	public boolean canBePlay(Joueur j) {
+	public boolean canBePlayed(Joueur j) {
 		if(Frontiere.hasCardAccessibleInBorneSomewhere(j.getJoueur1or2()) && Frontiere.hasPlaceInBorneSomewhere(j.getJoueur1or2())) return true;
 		return false;
 	}

@@ -14,7 +14,12 @@ public class Carte {
 	
 	
 	public void afficherCarte() {
-		System.out.println("Cette fonction ne devrait pas s'afficher !");
+		System.out.println("Cette fonction ne devrait pas s'afficher et devrait être override!");
+	}
+	
+	public boolean canBePlayed(Joueur j) {
+		if(Frontiere.hasPlaceInBorneSomewhere(j.getJoueur1or2())) return true;
+		return false;
 	}
 }
 

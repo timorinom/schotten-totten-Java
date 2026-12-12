@@ -17,4 +17,9 @@ public class TactiqueEffetBorne extends Carte {
 		if(this.isColinMaillard) System.out.print("[Colin-Maillard] ");
 		else System.out.print("[Bataille de boue] ");
 	}
+	
+	@Override
+	public boolean canBePlayed(Joueur j) {
+		return true; //il y a place illimité dans les bornes.
+	}
 }

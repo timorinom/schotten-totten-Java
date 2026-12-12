@@ -70,7 +70,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 	}
 
 	@Override
-	public boolean canBePlay(Joueur j) {
+	public boolean canBePlayed(Joueur j) {
 		if(!Frontiere.hasCardAccessibleInBorneSomewhere(!j.getJoueur1or2()) && !Frontiere.hasTactiqueEffetBorneAccessibleInBorneSomewhere()) return false; //on veut savoir si il y a des cartes que l'on peut supprimer quelque part chez l'adversaire.
 		return true;
 	}

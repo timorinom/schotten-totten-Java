@@ -52,7 +52,7 @@ public class TactiqueTraitre extends TactiqueRuse{
 	}
 
 	@Override
-	public boolean canBePlay(Joueur j) {
+	public boolean canBePlayed(Joueur j) {
 		//si le joueur adverse a des cartes accessible a prendre et le joueur actuel à de la place dans ses côtés de bornes.
 		if(Frontiere.hasCardAccessibleInBorneSomewhere(!j.getJoueur1or2()) && Frontiere.hasPlaceInBorneSomewhere(j.getJoueur1or2())) return true;
 		return false;

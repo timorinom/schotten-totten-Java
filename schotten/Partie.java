@@ -118,12 +118,17 @@ public class Partie {
 		
 	}
 	
+	public static int getNbTactiquePlayedOtherPlayer(boolean j1or2) {
+		if(j1or2) return joueurs.get(1).getNbTactiquePlayed();
+		else return joueurs.get(0).getNbTactiquePlayed();
+	}
+	
 	public static void main(String[] args) {
 
 			createPartie();
 			return;
 	}
       
-
+	
 
 }
