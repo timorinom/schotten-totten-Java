@@ -60,6 +60,7 @@ public class Pioche {
 	
 	//vérification avant effectuer par le joueur pour s'assurer qu'il y a encore des cartes dans la pioche.
 	public static Carte getCarteClan() {
+		System.out.println("Il reste " + piocheClan.size() + " cartes dans la pioche Clan");
 		return piocheClan.pollLast();
 	}
 	

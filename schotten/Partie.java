@@ -68,6 +68,7 @@ public class Partie {
 			boolean j2AJoue = j2.jouerTour();
 			if(!j1AJoue && !j2AJoue) {
 				System.out.println("Plus aucun coup possible pour les 2 joueurs : fin de la partie.");
+				Frontiere.afficheJoueurAvecLePlusDeBornePossede();
 				break;
 			}
 		}

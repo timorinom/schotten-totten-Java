@@ -101,7 +101,8 @@ public class Joueur {
 	
 	protected boolean choisirPioche() {
 		while(true) {
-			System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
+			this.afficherJoueur1or2();
+			System.out.println("choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
 			String choix = Partie.scanner.nextLine().trim(); 
 			if(choix.equals("clan")) return true;
 			if(choix.equals("tactique")) return false;
@@ -127,9 +128,9 @@ public class Joueur {
 	
 	public boolean jouerTour() {
 		Frontiere.afficherBorne();
-		System.out.print("Tour de Joueur ");
-		if(this.getJoueur1or2()) System.out.println("1 de jouer :");
-		else System.out.println("2 de jouer : ");
+		System.out.print("Tour de ");
+		this.afficherJoueur1or2();
+		System.out.println(" de jouer : ");
 		
 		if(this.isHandEmpty()) {
 			System.out.println("Main vide, le tour est passé.");
@@ -210,5 +211,9 @@ public class Joueur {
 		//return aJoue; si le joueur a piocher, il pourra peut être jouer a la prochaine manche, ou si le joueur a juste jouer mais pas piocher, il pourra peut être jouer a la prochaine manche
 		//par contre si il ne pioche pas et ne joue pas, il sera toujours bloquer.
 	}
-}
 
+	public void afficherJoueur1or2() {
+		if(this.numJoueur) System.out.print("\u001B[1mJoueur 1 \u001B[0m");
+		else System.out.print("\\u001B[1mJoueur 2 \\u001B[0m");
+	}
+}

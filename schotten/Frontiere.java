@@ -26,9 +26,9 @@ public class Frontiere {
 		
 		for(int i=0; i< listBorne.size(); i++) {
 			
-			System.out.print("Borne " + i + " : ");
+			System.out.print("\u001B[1mBorne " + i + " : \u001B[0m");
 			
-			if(listBorne.get(i).getBorneWon()) System.out.println("Borne remporté par : " + scoreCount[i]);			
+			if(listBorne.get(i).getBorneWon()) System.out.println("Borne remporté par : \u001B[1;4m" + scoreCount[i] + "\u001B[0m");	//met en gras et souligne		
 			else System.out.println("");
 			
 			listBorne.get(i).afficherBorne();
@@ -88,7 +88,7 @@ public class Frontiere {
 		if(priority) scoreCount[positionBorne] = "Joueur 1";
 		else scoreCount[positionBorne] = "Joueur 2";
 
-		System.out.println("\u001B[31mLa borne " + positionBorne + " a été remporté par " + scoreCount[positionBorne] + "\u001B[0m");
+		System.out.println("\u001B[31mLa borne " + positionBorne + " a été remporté par \u001B[1;4;31m" + scoreCount[positionBorne] + "\u001B[0m"); //1;4;31 = gras/souligné/rouge
 		
 		checkEnd();
 		return;
@@ -96,5 +96,21 @@ public class Frontiere {
 
 	public static Borne getBorne(int numBorne) {
 		return listBorne.get(numBorne);
+	}
+
+	public static void afficheJoueurAvecLePlusDeBornePossede() {
+		int nbBorneJ1 = 0;
+		int nbBorneJ2 = 0;
+		for(int i = 0; i<scoreCount.length; i++) {
+			if(("Joueur 1").equals(scoreCount[i])) nbBorneJ1 +=1;
+			else if(("Joueur 2").equals(scoreCount[i])) nbBorneJ2 += 1;
+		}
+		
+		if(nbBorneJ1 > nbBorneJ2) System.out.println("Joueur 1 gagne avec " + nbBorneJ1 + " bornes possédées, Joueur 2 perd avec " + nbBorneJ2 + " bornes possédées");
+		else if(nbBorneJ1 < nbBorneJ2) System.out.println("Joueur 2 gagne avec " + nbBorneJ2 + " bornes possédées, Joueur 1 perd avec " + nbBorneJ1 + " bornes possédées");
+		else {
+			System.out.println("Egalité entre les 2 joueurs, chacun possèdent " + nbBorneJ1 + " bornes.");
+		}
+		return;
 	}
 }
