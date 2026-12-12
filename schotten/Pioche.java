@@ -6,7 +6,7 @@ public class Pioche {
 	public static final int nCartes=Number.values().length*Couleur.values().length+ 9; //nombre de carte Totale
 	private static LinkedList<Carte> piocheTactique;
 	
-	public Pioche() {
+	public static void createPioches() {
 		piocheClan= new LinkedList<Carte>(); ///On peut debattre si on veut ajouter CarteClan comme un type de LinkedList directement
 		Number[] n=Number.values(); // ici values renvoie un tableau de Number
 		Couleur[] c=Couleur.values(); // ici values renvoie un tableau de Couleur
@@ -60,7 +60,6 @@ public class Pioche {
 	
 	//vérification avant effectuer par le joueur pour s'assurer qu'il y a encore des cartes dans la pioche.
 	public static Carte getCarteClan() {
-		System.out.println("Il reste " + piocheClan.size() + " cartes dans la pioche Clan");
 		return piocheClan.pollLast();
 	}
 	

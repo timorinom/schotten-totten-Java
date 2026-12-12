@@ -68,7 +68,7 @@ public class Frontiere {
 		if(scoreJoueur1 >= 5 || scoreJoueur2 >= 5 || nombreDeBornePossedeALaSuiteJ1 >= 3 || nombreDeBornePossedeALaSuiteJ2 >= 3) {
 			System.out.println("Partie terminée.");
 			if(scoreJoueur1 > scoreJoueur2 || nombreDeBornePossedeALaSuiteJ1 >=3) System.out.println("Le joueur 1 à gagné");
-			else System.out.println("Le joueur 1 à gagné");
+			else System.out.println("Le joueur 2 à gagné");
 			Partie.partiTerminee();
 		}
 		return;
@@ -112,5 +112,37 @@ public class Frontiere {
 			System.out.println("Egalité entre les 2 joueurs, chacun possèdent " + nbBorneJ1 + " bornes.");
 		}
 		return;
+	}
+
+	public static boolean hasCardAccessibleInBorneSomewhere(boolean j1or2) {
+		for(Borne borne : listBorne) {
+			//si la borne n'est pas vide du côté de joueur j1or2 ET que cette borne n'est pas pleine non plus, alors il y a des cartes de déjà posé et accessible.
+			if(!borne.isBornEmpty(j1or2) && !borne.isBorneFull(j1or2)) {
+				System.out.println("Trouvé borne n'eset pas empty ET n'est pas pleine dans la borne n° " + listBorne.indexOf(borne));
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	public static boolean hasPlaceInBorneSomewhere(boolean j1or2) {
+		for(Borne borne : listBorne) {
+			if(borne.isBornEmpty(j1or2)) {
+				System.out.println("Trouvé borneIsEmpty dans la borne n° " + listBorne.indexOf(borne));
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	public static boolean hasTactiqueEffetBorneAccessibleInBorneSomewhere() {
+		for(Borne borne : listBorne) {
+			if(borne.getCarteTactiqueEffetBorne(0) != null && !borne.getBorneWon()) {
+				System.out.println("Trouvé CarteTactiqueEffetBorne(0) != null dans la borne n° " + listBorne.indexOf(borne));
+				return true;
+			}
+		}
+		return false;
 	}
 }

@@ -5,7 +5,6 @@ import java.util.*;
 public class Partie {
 	private static int nbOfBot = 0;
 	private static ArrayList<Carte> extensions;
-	private static Pioche pioche;
 	private static ArrayList<Joueur> joueurs;
 	private static boolean withTactique;
 	
@@ -44,20 +43,25 @@ public class Partie {
 				System.out.println("Valeurs incorrect ! Recommencez !");
 				}
 		}
-		pioche= new Pioche();
+		Pioche.createPioches();
 		
 		joueurs = new ArrayList<Joueur>();
 		switch (nbOfBot) {
+		
 		case 0: 
 			joueurs.add(new Joueur(true)); //joueur 1 est  pas un bot
 			joueurs.add(new Joueur(false)); // joueur 2 est  pas un bot
+			break;
 		
 		case 1:
 			joueurs.add(new Joueur(true)); // joueur 1 est pas un bot
 			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
+			break;
+			
 		case 2:
 			joueurs.add(new BotIA(true, strategieAleatoire())); // joueur 1 est un bot
 			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
+			break;
 		}
 		Frontiere.createBorne();
 		Joueur j1 = joueurs.get(0);

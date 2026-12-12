@@ -21,7 +21,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 				System.out.println("Choisissez quelle Borne de l'adversaire vous voulez modifier (choisir une borne ou il y a déjà une de ses cartes, entrez sa position");
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
-				if(!borne.isBornEmpty(!j.getJoueur1or2()) && !borne.getBorneWon()) {
+				if((!borne.isBornEmpty(!j.getJoueur1or2()) || borne.getCarteTactiqueEffetBorne(0) != null) && !borne.getBorneWon()) {
 					System.out.println("Si vous souhaitez supprimer une Carte Tactique Effet Borne, tapez '1', sinon tapez '2'");
 					int choix = Integer.parseInt(Partie.scanner.nextLine());
 					if(choix == 2) {
@@ -49,6 +49,12 @@ public class TactiqueBanshee extends TactiqueRuse {
 		}
 		
 		return;
+	}
+
+	@Override
+	public boolean canBePlay(Joueur j) {
+		if(!Frontiere.hasCardAccessibleInBorneSomewhere(!j.getJoueur1or2()) && !Frontiere.hasTactiqueEffetBorneAccessibleInBorneSomewhere()) return false; //on veut savoir si il y a des cartes que l'on peut supprimer quelque part chez l'adversaire.
+		return true;
 	}
 
 }

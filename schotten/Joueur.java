@@ -161,6 +161,10 @@ public class Joueur {
 					passe = true;
 					continue;
 				}
+				//il faudrait égalemetn que le joueur puisse jouer une carte (imaginons que toutes ses bornes soient pleines de sont côté, il ne peut donc plus jouer de carteClan.
+				else if(carteChoisie instanceof TactiqueRuse) {
+					if(!((TactiqueRuse) carteChoisie).canBePlay(this)) throw new Exception("Cette carte tactique ne peut pas être joué actuellement");
+				}
 
 				System.out.print("Carte choisie : ");
 				carteChoisie.afficherCarte();
@@ -191,7 +195,7 @@ public class Joueur {
 				}
 				else {//il ne nous reste plus que les cartes tactiques ruses comme choix possible.
 					((TactiqueRuse) carteChoisie).Tactique(this);
-					this.removeCarteFromListCartes(carteChoisie);
+					if(!(carteChoisie instanceof ChasseurDeTete)) this.removeCarteFromListCartes(carteChoisie);
 					aJoue = true;
 				}
 
@@ -214,6 +218,6 @@ public class Joueur {
 
 	public void afficherJoueur1or2() {
 		if(this.numJoueur) System.out.print("\u001B[1mJoueur 1 \u001B[0m");
-		else System.out.print("\\u001B[1mJoueur 2 \\u001B[0m");
+		else System.out.print("\u001B[1mJoueur 2 \u001B[0m");
 	}
 }

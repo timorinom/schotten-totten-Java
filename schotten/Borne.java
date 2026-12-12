@@ -202,6 +202,7 @@ public class Borne {
 	}
 	
 	public TactiqueEffetBorne getCarteTactiqueEffetBorne(int i) {
+		if(this.listTactiqueEffetBorne.isEmpty()) return null;
 		return this.listTactiqueEffetBorne.get(i);
 	}
 	

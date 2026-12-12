@@ -15,6 +15,8 @@ public class ChasseurDeTete extends TactiqueRuse {
 		if(j.getJoueur1or2()) System.out.println("Joueur 1 : ");
 		else System.out.println("Joueur 2 : ");
 
+		j.removeCarteFromListCartes(this);
+		
 		int i = 0;
 		while(i<3)
 		{
@@ -48,7 +50,6 @@ public class ChasseurDeTete extends TactiqueRuse {
 				System.out.println("Valeurs incorrect ! Attendu : 'clan' ou 'tactique' ");
 			}
 		}
-		
 		i = 0;
 		while(i<2) {
 			try {
@@ -64,5 +65,10 @@ public class ChasseurDeTete extends TactiqueRuse {
 		
 		
 		return;	
+	}
+
+	@Override
+	public boolean canBePlay(Joueur j) {
+		return true; //le chasseur de t^te peut toujours être joué, même si il n'y a plus de carte à piocher, ni a défausser (ce n'est pas apréciser dans les règles, c'est une décision arbitraire).
 	}
 }
