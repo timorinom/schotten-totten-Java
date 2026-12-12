@@ -35,7 +35,7 @@ public class TactiqueJoker extends Carte implements TroupesElites{
 				System.out.println("Choisissez un nombre de 1 à 9 compris pour votre carte Joker");		
 				numberInt = Integer.parseInt(Partie.scanner.nextLine()); //transforme le résultat de l'input String en Int
 				
-				if(numberInt < 1 || numberInt > Number.values().length-1) {
+				if(numberInt < 1 || numberInt > Number.values().length) {
 					System.out.println("Valeur invalide !");
 					numberInt = 0;
 				}

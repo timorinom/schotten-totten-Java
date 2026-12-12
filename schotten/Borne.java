@@ -55,24 +55,34 @@ public class Borne {
 		int puissanceJ1 = 0;
 		int puissanceJ2 = 0;
 		
-		//modifier les différentes carte joker avant les comparaisons
-		for(Carte carte : listJoueur1) {
-			if(carte.getIsTactique()) {
-				System.out.println("Joueur 1");
-				Object[] newValueCarte = ((TroupesElites) carte).tactique();
-				listJoueur1.add(new CarteClan( ((Number) newValueCarte[0]) , ((Couleur) newValueCarte[1]) ) );
-				listJoueur1.remove(carte);
-			}
+		//modifier les différentes carte joker et autre avant les comparaisons
+		ArrayList<Carte> nouvellesCartes = new ArrayList<>();
+		Iterator<Carte> iterator = listJoueur1.iterator();
+		while (iterator.hasNext()) {
+		    Carte carte = iterator.next();
+		    if (carte.getIsTactique()) {
+		        System.out.println("Joueur 1");
+		        Object[] newValueCarte = ((TroupesElites) carte).tactique();
+		        nouvellesCartes.add(new CarteClan((Number) newValueCarte[0], (Couleur) newValueCarte[1]));
+		        iterator.remove();
+		        System.out.println("Jusqu'ici pas d'erreur !");
+		    }
 		}
+		listJoueur1.addAll(nouvellesCartes);
 		
-		for(Carte carte : listJoueur2) {
-			if(carte.getIsTactique()) {
-				System.out.println("Joueur 2");
-				Object[] newValueCarte = ((TroupesElites) carte).tactique();
-				listJoueur2.add(new CarteClan( ((Number) newValueCarte[0]) , ((Couleur) newValueCarte[1]) ) );
-				listJoueur2.remove(carte);
-			}
+		nouvellesCartes = new ArrayList<>();
+		iterator = listJoueur2.iterator();
+		while (iterator.hasNext()) {
+		    Carte carte = iterator.next();
+		    if (carte.getIsTactique()) {
+		        System.out.println("Joueur 2");
+		        Object[] newValueCarte = ((TroupesElites) carte).tactique();
+		        nouvellesCartes.add(new CarteClan((Number) newValueCarte[0],(Couleur) newValueCarte[1]));
+		        iterator.remove();
+		    }
 		}
+
+		listJoueur2.addAll(nouvellesCartes);
 		
 		//on compare les 2 listes en attribuant un nombre  de point à chaque fois.
 		//si il n'ya pas d'effet de carte tactique sur la borne OU si il n'y a pas le colin-Maillard mais potentiellement la bataille de boue
@@ -112,6 +122,7 @@ public class Borne {
 	}
 	
 	public int somme(ArrayList<Carte> listCartes) {
+
 		int resulta = 0;
 		
 		for(Carte carte : listCartes)
@@ -120,11 +131,12 @@ public class Borne {
 			//toutes les cartes sont de types CarteClan car les tactiques sont modifiées avant dans la fonction qui appelle celle-ci 
 			resulta += ((CarteClan) carte).getNumber().ordinal(); 
 		}
-			
+
 		return resulta;
 	}
 	
 	public boolean suite(ArrayList<Carte> listCartes) {
+
 		HashSet<Integer> nombres = new HashSet<>();
 		
 		//On créer un Hashset d'int pour y mettre toutes les valeurs de nombres que l'on a de la list de carte
@@ -142,7 +154,7 @@ public class Borne {
 	}
 	
 	public boolean couleur(ArrayList<Carte> listCartes) {	
-		
+
 		for(int i=1; i<listCartes.size(); i++)
 		{
 			//toutes les cartes sont de types CarteClan car les tactiques sont modifiées avant dans la fonction qui appelle celle-ci.
@@ -150,15 +162,17 @@ public class Borne {
 			//pour chaque Carte dans la listCartes, on compare la couleur actuelle avec la couleur de la carte précédente
 			//(couleur de la classe fille CarteClan (besoin du cast donc)).
 			// si 2 couleurs sont différentes, on renvoie false car la list n'est donc pas une couleur !
-			if( ((CarteClan) listCartes.get(i)).getCouleur() != ((CarteClan) listCartes.get(i-1)).getCouleur()) return false;
+			
+			if( ((CarteClan) listCartes.get(i)).getCouleur() != ((CarteClan) listCartes.get(i-1)).getCouleur()) {
+				return false;
+			}
 
 		}
-			
+
 		return true;
 	}
 	
 	public boolean brelan(ArrayList<Carte> listCartes) {
-		
 		for(int i=1; i<listCartes.size(); i++)
 		{
 			//toutes les cartes sont de types CarteClan car les tactiques sont modifiées avant dans la fonction qui appelle celle-ci.
@@ -166,8 +180,11 @@ public class Borne {
 			//(nombre de la classe fille CarteClan (besoin du cast donc)).
 			// si 2 nombres sont différents, on renvoie false car la list n'est donc pas un brelan !
 			
-			if( ((CarteClan) listCartes.get(i)).getNumber().ordinal() != ((CarteClan) listCartes.get(i-1)).getNumber().ordinal()) return false;
+			if( ((CarteClan) listCartes.get(i)).getNumber().ordinal() != ((CarteClan) listCartes.get(i-1)).getNumber().ordinal()) {
+				return false;
+			}
 		}
+
 		return true;
 	}
 	

@@ -84,7 +84,6 @@ public class Frontiere {
 	
 	public static void setScoreCount(Borne borne, boolean priority) {
 		int positionBorne = listBorne.indexOf(borne);
-		
 		if(priority) scoreCount[positionBorne] = "Joueur 1";
 		else scoreCount[positionBorne] = "Joueur 2";
 
@@ -118,7 +117,6 @@ public class Frontiere {
 		for(Borne borne : listBorne) {
 			//si la borne n'est pas vide du côté de joueur j1or2 ET que cette borne n'est pas pleine non plus, alors il y a des cartes de déjà posé et accessible.
 			if(!borne.isBornEmpty(j1or2) && !borne.isBorneFull(j1or2)) {
-				System.out.println("Trouvé borne n'eset pas empty ET n'est pas pleine dans la borne n° " + listBorne.indexOf(borne));
 				return true;
 			}
 		}
@@ -129,7 +127,6 @@ public class Frontiere {
 	public static boolean hasPlaceInBorneSomewhere(boolean j1or2) {
 		for(Borne borne : listBorne) {
 			if(borne.isBornEmpty(j1or2)) {
-				System.out.println("Trouvé borneIsEmpty dans la borne n° " + listBorne.indexOf(borne));
 				return true;
 			}
 		}
@@ -139,7 +136,6 @@ public class Frontiere {
 	public static boolean hasTactiqueEffetBorneAccessibleInBorneSomewhere() {
 		for(Borne borne : listBorne) {
 			if(borne.getCarteTactiqueEffetBorne(0) != null && !borne.getBorneWon()) {
-				System.out.println("Trouvé CarteTactiqueEffetBorne(0) != null dans la borne n° " + listBorne.indexOf(borne));
 				return true;
 			}
 		}
