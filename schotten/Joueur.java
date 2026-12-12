@@ -5,12 +5,12 @@ import java.util.*;
 public class Joueur {
 	private boolean numJoueur; //true = joueur1, false = joueur2
 	private ArrayList<Carte> listCartes;
-	private boolean bot = false;
+	//private boolean bot=false;//A ENLEVER POST-PHASE DE TEST
+	private static final int MAX_BOT_ATTEMPTS = 50;
 	
-	public Joueur(boolean j1or2, boolean bot) {
+	public Joueur(boolean j1or2) {
 		this.numJoueur = j1or2;
 		this.listCartes = new ArrayList<Carte>();
-		this.bot = bot;
 		
 		int nbHandCard = 6; //sans les cartes tactiques.
 		if(Partie.isPlayingWithTactique())  nbHandCard = 7; //7 cartes par joueur avec les cartes Tactiques
@@ -22,6 +22,14 @@ public class Joueur {
 	
 	public Carte getCarte(int index) {
 		return this.listCartes.get(index);
+	}
+	
+	public ArrayList<Carte> getMain(){ ///Utilise dans les Strategies pour choisirCarte
+		return new ArrayList<Carte>(this.listCartes);
+	}
+	
+	public int getHandSize() {
+		return this.listCartes.size();
 	}
 	
 	public void afficherMain() {
@@ -42,6 +50,29 @@ public class Joueur {
 		if(pioche1ou2) this.listCartes.add(Pioche.getCarteClan());
 		else this.listCartes.add(Pioche.getCarteTactique());
 	}
+	//version plus complique de piocher() avec des verifications de si vide et tout
+	private void piocherFinDeTour() {
+		boolean clanVide = Pioche.isPiocheClanEmpty();
+		boolean tactiqueVide = Pioche.isPiocheTactiqueEmpty();
+
+		if(clanVide && tactiqueVide) {
+			System.out.println("Toutes les pioches sont vides, vous ne piochez pas.");
+		}
+		else if(!Partie.isPlayingWithTactique()) { //sans les cartes Tactiques, on ne pioche que des cartes Clan
+			if(!clanVide) this.piocher(true);
+		}
+		else if(clanVide) {
+			System.out.println("Il n'y a plus de carte dans la pioche Clan, vous piochez donc automatiquement une carte Tactique.");
+			this.piocher(false);
+		}
+		else if(tactiqueVide) {
+			System.out.println("Il n'y a plus de carte dans la pioche Tactique, vous piochez donc automatiquement une carte Clan.");
+			this.piocher(true);
+		}
+		else {
+			this.piocher(this.choisirPioche());
+		}
+	}
 	
 	public boolean getJoueur1or2() {
 		return this.numJoueur;
@@ -50,105 +81,128 @@ public class Joueur {
 	public boolean isHandEmpty() {
 		return listCartes.size() == 0;
 	}
+	
+	public boolean estBot() {
+		return false;
+	}
+	
+	protected Carte choisirCarte() {
+		this.afficherMain();
+		System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main).");
+		return this.getCarte(Integer.parseInt(Partie.scanner.nextLine()));
+	}
+	
+	protected Borne choisirBorne(Carte carte) {
+		System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
+		return Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
+	}
+	
+	protected boolean choisirPioche() {
+		while(true) {
+			System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
+			String choix = Partie.scanner.nextLine().trim(); 
+			if(choix.equals("clan")) return true;
+			if(choix.equals("tactique")) return false;
+			System.out.println("Valeur incorrect ! Attendu : 'clan' ou 'tactique' ");
+		}
+	}
+	///Apres 50 Tentatives du bot, le botIA mettrait juste la premiere carte car on ne veut pas qu'il soit bloque dans un infinite loop
+	private boolean poserCoupDeSecours() {
+		for(Carte carte : this.getMain()) {
+			if(carte.getIsTactique()) continue; //que des cartes Clan, pour ne pas avoir a choisir la valeur d'une carte Elite, ce qui pourrait etre un choix trop long
+			for(int i = 0; i < Frontiere.getNbBornes(); i++) {
+				Borne borne = Frontiere.getBorne(i);
+				if(borne.getBorneWon() || borne.isBorneFull(this.numJoueur)) continue;
 
-	public void jouer(Joueur adversaire) {
+				borne.addCarteToListCarte(this.numJoueur, carte);
+				this.removeCarteFromListCartes(carte);
+				borne.isWon(this);
+				return true;
+			}
+		}
+		return false; //aucun coup possible
+	}
+	
+	public boolean jouerTour() {
 		Frontiere.afficherBorne();
 		System.out.print("Tour de Joueur ");
 		if(this.getJoueur1or2()) System.out.println("1 de jouer :");
 		else System.out.println("2 de jouer : ");
 		
-		int i = 0;
-		Carte carteChoisi = null;
-		while(i < 1) {
+		if(this.isHandEmpty()) {
+			System.out.println("Main vide, le tour est passé.");
+			return false;
+		}
+
+		Carte carteChoisie = null;
+		boolean aJoue = false;
+		boolean passe = false;
+		int essais = 0;
+
+		while(!aJoue && !passe) {
 			try {
-				this.afficherMain();
-				
-				System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main).");
-				int choix = Integer.parseInt(Partie.scanner.nextLine());
-				carteChoisi = listCartes.get(choix);
-				
-				System.out.print("Vous avez choisi : ");
-				carteChoisi.afficherCarte();
-				System.out.println("");
-				
-				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
-				if(!carteChoisi.getIsTactique() || carteChoisi instanceof TroupesElites) { 
-					
-					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
-					
-					choix = Integer.parseInt(Partie.scanner.nextLine());
-					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
-					
-					if(borne.isBorneFull(this.getJoueur1or2())) throw new Exception("Borne déjà pleine"); // on vérifie que la borne en question n'est pas déjà pleine du côté du joueur qui veut poser sa carte
-					
-					borne.addCarteToListCarte(this.getJoueur1or2(), carteChoisi); // on pose la carte
-					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
-					this.removeCarteFromListCartes(carteChoisi);
-					i+=1;
+				essais++;
+				if(this.estBot() && essais > MAX_BOT_ATTEMPTS) {
+					System.out.println("Le bot n'arrive pas à choisir : il joue un coup de secours.");
+					aJoue = this.poserCoupDeSecours();
+					passe = !aJoue; //s'il n'y a vraiment aucun coup possible, le bot passe son tour
+					carteChoisie = null; //pour que la pioche de fin de tour ait bien lieu
+					continue;
 				}
-				else if(carteChoisi instanceof TactiqueEffetBorne) {
-					System.out.println("Dans quelle borne souhaitez vous posez cette carte ? (choisissez une borne non pleine).");
-					
-					choix = Integer.parseInt(Partie.scanner.nextLine());
-					Borne borne = Frontiere.getBorne(choix); //on récupère la borne ou on veut poser la carte
-					
-					if(borne.getBorneWon()) throw new Exception("Borne déjà pleine"); //si la borne est déjà gagné, on ne peut plus la modifier.
-					
-					borne.addCarteToListTactiqueEffetBorne((TactiqueEffetBorne) carteChoisi);
-					this.removeCarteFromListCartes(carteChoisi);
-					i+=1;
+
+				carteChoisie = this.choisirCarte();
+
+				if(carteChoisie == null) {
+					System.out.println("Aucune carte jouable, le tour est passé.");
+					passe = true;
+					continue;
+				}
+
+				System.out.print("Carte choisie : ");
+				carteChoisie.afficherCarte();
+				System.out.println("");
+
+				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
+				if(!carteChoisie.getIsTactique() || carteChoisie instanceof TroupesElites) {
+					Borne borne = this.choisirBorne(carteChoisie);
+
+					if(borne == null) throw new Exception("Aucune borne choisie");
+					if(borne.getBorneWon()) throw new Exception("Borne déjà remportée");
+					if(borne.isBorneFull(this.numJoueur)) throw new Exception("Borne déjà pleine");
+
+					borne.addCarteToListCarte(this.numJoueur, carteChoisie); // on pose la carte
+					this.removeCarteFromListCartes(carteChoisie);
+					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
+					aJoue = true;
+				}
+				else if(carteChoisie instanceof TactiqueEffetBorne) {
+					Borne borne = this.choisirBorne(carteChoisie);
+
+					if(borne == null) throw new Exception("Aucune borne choisie");
+					if(borne.getBorneWon()) throw new Exception("Borne déjà remportée"); //si la borne est déjà gagné, on ne peut plus la modifier.
+
+					borne.addCarteToListTactiqueEffetBorne((TactiqueEffetBorne) carteChoisie);
+					this.removeCarteFromListCartes(carteChoisie);
+					aJoue = true;
 				}
 				else {//il ne nous reste plus que les cartes tactiques ruses comme choix possible.
-					((TactiqueRuse) carteChoisi).Tactique(this);
-					this.removeCarteFromListCartes(carteChoisi);
-					i+=1;
+					((TactiqueRuse) carteChoisie).Tactique(this);
+					this.removeCarteFromListCartes(carteChoisie);
+					aJoue = true;
 				}
-					
-			} catch (Exception e) {
-				System.out.println(e.getMessage());
-				System.out.println("Valeur incorrect ! (dans script Joueur)");
-				// TODO: handle exception
-			}			
-		}		
 
-		i=0;
-		while(i<1 && !(carteChoisi instanceof ChasseurDeTete)) {
-			try {
-				if(!Pioche.isPiocheClanEmpty() && !Pioche.isPiocheTactiqueEmpty()) {
-					System.out.println("Choisissez dans quelle pioche vous souhaitez piocher (entrez 'clan' ou 'tactique').");
-					String choix = Partie.scanner.nextLine(); 
-					if(choix.equals("clan")) { 
-						piocher(true); //true pour la pioche clan
-						i+=1;
-					}
-					
-					else if (choix.equals("tactique")) {
-						piocher(false); //false pour la pioche tactique
-						i+=1;
-					}
-				}
-				else if(Pioche.isPiocheClanEmpty() && Pioche.isPiocheTactiqueEmpty()) System.out.println("Malheureusement toutes les pioches sont vides, néanmoins vous êtes obligés de défausser 2 cartes.");
-				else if(Pioche.isPiocheClanEmpty()) {
-					System.out.println("Il n'y a plus de carte dans la pioche Clan, vous piochez donc automatiquement uen carte Tactique.");
-					piocher(false);
-					i+=1;
-				}
-				else {
-					System.out.println("Il n'ya plus de carte tactique dans la pioche tactique, vous piochez donc automatiquement une carte Clan.");
-					piocher(true);
-					i+=1;
-				}
 			} catch (Exception e) {
-				System.out.println("Valeurs incorrect ! Attendu : 'clan' ou 'tactique' ");
+				if(e.getClass() == Exception.class) System.out.println(e.getMessage());
+				System.out.println("Valeur incorrecte, recommencez !");
 			}
 		}
-		
-		System.out.println("Maintenant que vous avez joué et pioché, c'est au tour de l'adversaire : ");
-		adversaire.jouer(this);
-		return;
-		
-	
+
+		//la partie peut se terminer en posant la carte, ou le chasseur de tête a déjà fait piocher le joueur.
+		if(!Frontiere.isPartieFinie() && !(carteChoisie instanceof ChasseurDeTete)) {
+			this.piocherFinDeTour();
+		}
+
+		return aJoue;
 	}
-	
-	
 }
+

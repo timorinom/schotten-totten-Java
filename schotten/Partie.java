@@ -49,21 +49,37 @@ public class Partie {
 		joueurs = new ArrayList<Joueur>();
 		switch (nbOfBot) {
 		case 0: 
-			joueurs.add(new Joueur(true, false)); //joueur 1 est  pas un bot
-			joueurs.add(new Joueur(false, false)); // joueur 2 est  pas un bot
+			joueurs.add(new Joueur(true)); //joueur 1 est  pas un bot
+			joueurs.add(new Joueur(false)); // joueur 2 est  pas un bot
 		
 		case 1:
-			joueurs.add(new Joueur(true, false)); // joueur 1 est pas un bot
-			joueurs.add(new Joueur(false, true)); // joueur 2 est un bot
+			joueurs.add(new Joueur(true)); // joueur 1 est pas un bot
+			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
 		case 2:
-			joueurs.add(new Joueur(true, true)); // joueur 1 est un bot
-			joueurs.add(new Joueur(false, true)); // joueur 2 est un bot
+			joueurs.add(new BotIA(true, strategieAleatoire())); // joueur 1 est un bot
+			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
 		}
 		Frontiere.createBorne();
-		
-		joueurs.getFirst().jouer(joueurs.getLast());
+		Joueur j1 = joueurs.get(0);
+		Joueur j2 = joueurs.get(1);
+		while(!Frontiere.isPartieFinie()) {
+			boolean j1AJoue = j1.jouerTour();
+			if(Frontiere.isPartieFinie()) break;
+			boolean j2AJoue = j2.jouerTour();
+			if(!j1AJoue && !j2AJoue) {
+				System.out.println("Plus aucun coup possible pour les 2 joueurs : fin de la partie.");
+				break;
+			}
+		}
+		partiTerminee();
+		//joueurs.getFirst().jouer(joueurs.getLast()); (on evite la recurcivite de celle ci)
 		
 	}
+	
+	private static Strategie strategieAleatoire() {
+		Strategie[] choix = { new StratSuite(), new StratBrelan(), new StratCouleur() };
+		return choix[new Random().nextInt(choix.length)];
+	}	
 	
 	public void addExtensions(Carte carte) {
 		extensions.add(carte);

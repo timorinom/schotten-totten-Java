@@ -5,6 +5,7 @@ import java.util.*;
 public class Frontiere {
 	private static ArrayList<Borne> listBorne;
 	private static String[] scoreCount; /*null=borneLibre, "Joueur 1"=Joueur1WinBorne, "Joueur 2"=Joueur2WinBorne*/
+	private static boolean isPartieFinie=false;
 	
 	public static void createBorne() {
 		listBorne = new ArrayList<Borne>();
@@ -14,6 +15,10 @@ public class Frontiere {
 		scoreCount = new String[15];
 		Arrays.fill(scoreCount, null); //on remplit les cases du tableau de null, aucun des 2 joueurs n'a gagné de case encore.
 		return;
+	}
+	
+	public static boolean isPartieFinie() {
+		return isPartieFinie;
 	}
 	
 	public static void afficherBorne() {
@@ -62,7 +67,15 @@ public class Frontiere {
 			Partie.partiTerminee();
 		}
 	}
-
+	
+	public static int getNbBornes() {
+		return listBorne.size();
+	}
+	
+	public static int getNumBorne(Borne borne) {
+		return listBorne.indexOf(borne);
+	}
+	
 	public static void setScoreCount(Borne borne, boolean priority) {
 		int positionBorne = listBorne.indexOf(borne);
 		
