@@ -51,12 +51,13 @@ public class Joueur {
 		else this.listCartes.add(Pioche.getCarteTactique());
 	}
 	//version plus complique de piocher() avec des verifications de si vide et tout
-	private void piocherFinDeTour() {
+	private boolean piocherFinDeTour() {
 		boolean clanVide = Pioche.isPiocheClanEmpty();
 		boolean tactiqueVide = Pioche.isPiocheTactiqueEmpty();
 
 		if(clanVide && tactiqueVide) {
 			System.out.println("Toutes les pioches sont vides, vous ne piochez pas.");
+			return false;
 		}
 		else if(!Partie.isPlayingWithTactique()) { //sans les cartes Tactiques, on ne pioche que des cartes Clan
 			if(!clanVide) this.piocher(true);
@@ -72,6 +73,7 @@ public class Joueur {
 		else {
 			this.piocher(this.choisirPioche());
 		}
+		return true;
 	}
 	
 	public boolean getJoueur1or2() {
@@ -137,6 +139,7 @@ public class Joueur {
 		Carte carteChoisie = null;
 		boolean aJoue = false;
 		boolean passe = false;
+		boolean hasPioche = false;
 		int essais = 0;
 
 		while(!aJoue && !passe) {
@@ -199,10 +202,13 @@ public class Joueur {
 
 		//la partie peut se terminer en posant la carte, ou le chasseur de tête a déjà fait piocher le joueur.
 		if(!Frontiere.isPartieFinie() && !(carteChoisie instanceof ChasseurDeTete)) {
-			this.piocherFinDeTour();
+			hasPioche = this.piocherFinDeTour();
 		}
-
-		return aJoue;
+		
+		if(passe && hasPioche) return false;
+		else return true;
+		//return aJoue; si le joueur a piocher, il pourra peut être jouer a la prochaine manche, ou si le joueur a juste jouer mais pas piocher, il pourra peut être jouer a la prochaine manche
+		//par contre si il ne pioche pas et ne joue pas, il sera toujours bloquer.
 	}
 }
 

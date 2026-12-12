@@ -36,21 +36,26 @@ public class Frontiere {
 	}
 	
 	public static void checkEnd() {
+		
 		int scoreJoueur1 = 0;
 		int scoreJoueur2 = 0;
 		int nombreDeBornePossedeALaSuiteJ1 = 0;
 		int nombreDeBornePossedeALaSuiteJ2 = 0;
 		
 		for(int i=0; i< scoreCount.length; i++) {
-			if(scoreCount[i].equals("Joueur 1") && nombreDeBornePossedeALaSuiteJ2 < 3) {
+			if(nombreDeBornePossedeALaSuiteJ1 >= 3 || nombreDeBornePossedeALaSuiteJ2 >= 3) {
+				break;
+			}
+			
+			if(("Joueur 1").equals(scoreCount[i])) {
 				nombreDeBornePossedeALaSuiteJ2 = 0;
 				nombreDeBornePossedeALaSuiteJ1 ++;
-				scoreJoueur1 ++;
+				scoreJoueur1 +=1;
 			}
-			else if(scoreCount[i].equals("Joueur 2") && nombreDeBornePossedeALaSuiteJ1 < 3) {
+			else if(("Joueur 2").equals(scoreCount[i])) {
 				nombreDeBornePossedeALaSuiteJ1 = 0;
-				nombreDeBornePossedeALaSuiteJ2 ++;
-				scoreJoueur2++;
+				nombreDeBornePossedeALaSuiteJ2 +=1;
+				scoreJoueur2+=1;
 			}
 			else {
 				nombreDeBornePossedeALaSuiteJ1 = 0;
@@ -66,6 +71,7 @@ public class Frontiere {
 			else System.out.println("Le joueur 1 à gagné");
 			Partie.partiTerminee();
 		}
+		return;
 	}
 	
 	public static int getNbBornes() {
@@ -81,11 +87,11 @@ public class Frontiere {
 		
 		if(priority) scoreCount[positionBorne] = "Joueur 1";
 		else scoreCount[positionBorne] = "Joueur 2";
-		
-		System.out.println("La borne " + positionBorne + " a été remporté par " + scoreCount[positionBorne]);
+
+		System.out.println("\u001B[31mLa borne " + positionBorne + " a été remporté par " + scoreCount[positionBorne] + "\u001B[0m");
 		
 		checkEnd();
-		
+		return;
 	}
 
 	public static Borne getBorne(int numBorne) {

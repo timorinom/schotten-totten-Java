@@ -27,6 +27,9 @@ public class Pioche {
 		carte = new TactiqueJoker();
 		piocheTactique.add(carte);
 		
+		carte = new TactiqueJoker();
+		piocheTactique.add(carte);
+		
 		carte = new TactiquePorteBouclier();
 		piocheTactique.add(carte);
 		

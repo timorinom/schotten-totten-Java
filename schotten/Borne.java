@@ -209,9 +209,6 @@ public class Borne {
 		if(j1or2) return this.listJoueur1.size() == 0;
 		else return this.listJoueur2.size()==0;
 	}
-
-
-	
 	
 	public void afficherBorne() {
 		

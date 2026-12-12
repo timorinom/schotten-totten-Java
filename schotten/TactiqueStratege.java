@@ -34,6 +34,8 @@ public class TactiqueStratege extends TactiqueRuse {
 					if(newBorne.isBorneFull(j.getJoueur1or2())) throw new Exception("Cette borne est déjà pleine !");
 					newBorne.addCarteToListCarte(j.getJoueur1or2(), carteToMove);
 					borne.removeCarteFromListJoueur(j.getJoueur1or2(), carteToMove); // on supprime uniquement a la toute fin, de cette manière, si une erreur est levé avant, la carte n'est pas supprimé.
+					
+					newBorne.isWon(j);
 					poser = true;
 				}
 				else System.out.println("Aucune de vos cartes se trouvent dans cette borne ou cette borne a déjà été remportée.");

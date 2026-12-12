@@ -36,7 +36,8 @@ public class TactiqueTraitre extends TactiqueRuse{
 					
 					//carte supprimé uniquement à la fin, de cette manière, si une erreur à lieu, la carte n'est pas déjà supprimer.
 					
-					borne.removeCarteFromListJoueur(!j.getJoueur1or2(), carteToRob); 
+					borne.removeCarteFromListJoueur(!j.getJoueur1or2(), carteToRob);
+					newBorne.isWon(j);
 					poser = true;
 				}
 				else System.out.println("Aucune de ses cartes se trouvent dans cette borne ou la borne est déjà remporté.");
