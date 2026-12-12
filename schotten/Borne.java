@@ -65,7 +65,6 @@ public class Borne {
 		        Object[] newValueCarte = ((TroupesElites) carte).tactique();
 		        nouvellesCartes.add(new CarteClan((Number) newValueCarte[0], (Couleur) newValueCarte[1]));
 		        iterator.remove();
-		        System.out.println("Jusqu'ici pas d'erreur !");
 		    }
 		}
 		listJoueur1.addAll(nouvellesCartes);
@@ -86,7 +85,12 @@ public class Borne {
 		
 		//on compare les 2 listes en attribuant un nombre  de point à chaque fois.
 		//si il n'ya pas d'effet de carte tactique sur la borne OU si il n'y a pas le colin-Maillard mais potentiellement la bataille de boue
-		if(listTactiqueEffetBorne.size() == 0 || (listTactiqueEffetBorne.size() == 1 && !listTactiqueEffetBorne.get(0).getIsColinMaillard())){
+		boolean hasColinMaillard = false;
+		for(Carte carte : this.listTactiqueEffetBorne) {
+			if(carte instanceof TactiqueColinMaillard) hasColinMaillard = true;
+		}
+		
+		if(!hasColinMaillard){
 			if(brelan(listJoueur1)) puissanceJ1 += 4;
 			else {
 				if(suite(listJoueur1))puissanceJ1 +=2;
@@ -191,24 +195,22 @@ public class Borne {
 	public boolean isBorneFull(boolean j1or2) {
 		int nombreCarteNecessaireBorneFull = 3;
 		
-		for(int i = 0; i < this.listTactiqueEffetBorne.size(); i++) {
-			if(!this.listTactiqueEffetBorne.get(i).getIsColinMaillard()) { //si la carte tactique qui a un effet sur la borne n'est pas le colin Maillard, alors c'est la bataille de boue
-				nombreCarteNecessaireBorneFull += 1; //il faut donc rajouter +1 au nombre de carte necessaire pour compléter cette borne.
-			}
+		for(Carte carte : this.listTactiqueEffetBorne) {
+			if(carte instanceof TactiqueBatailleDeBoue) nombreCarteNecessaireBorneFull += 1; //il faut donc rajouter +1 au nombre de carte necessaire pour compléter cette borne.
 		}
 		
 		if(j1or2) return (this.listJoueur1.size() >= nombreCarteNecessaireBorneFull);
 		else return (this.listJoueur2.size() >= nombreCarteNecessaireBorneFull);
 	}
 	
+	//a supprimer et garder que celle d'au dessus qui fait pareil
 	public boolean isBorneFull() {
 		int nombreCarteNecessaireBorneFull = 3;
 		
-		for(int i = 0; i < this.listTactiqueEffetBorne.size(); i++) {
-			if(!this.listTactiqueEffetBorne.get(i).getIsColinMaillard()) { //si la carte tactique qui a un effet sur la borne n'est pas le colin Maillard, alors c'est la bataille de boue
-				nombreCarteNecessaireBorneFull += 1; //il faut donc rajouter +1 au nombre de carte necessaire pour compléter cette borne.
-			}
+		for(Carte carte : this.listTactiqueEffetBorne) {
+			if(carte instanceof TactiqueBatailleDeBoue) nombreCarteNecessaireBorneFull += 1; //il faut donc rajouter +1 au nombre de carte necessaire pour compléter cette borne.
 		}
+		
 		return (this.listJoueur1.size()>= nombreCarteNecessaireBorneFull && this.listJoueur2.size()>= nombreCarteNecessaireBorneFull);
 		//renvoie vrai si les 2 listes sont pleines, faux sinon.
 	}

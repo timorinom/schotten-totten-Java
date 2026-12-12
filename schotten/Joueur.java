@@ -2,6 +2,8 @@ package schotten;
 
 import java.util.*;
 
+import javax.swing.text.html.HTMLDocument.HTMLReader.IsindexAction;
+
 public class Joueur {
 	private boolean numJoueur; //true = joueur1, false = joueur2
 	private boolean hasPlayedJoker;
@@ -116,7 +118,7 @@ public class Joueur {
 	///Apres 50 Tentatives du bot, le botIA mettrait juste la premiere carte car on ne veut pas qu'il soit bloque dans un infinite loop
 	private boolean poserCoupDeSecours() {
 		for(Carte carte : this.getMain()) {
-			if(carte.getIsTactique()) continue; //que des cartes Clan, pour ne pas avoir a choisir la valeur d'une carte Elite, ce qui pourrait etre un choix trop long
+			if(carte instanceof TactiqueEffetBorne) continue; //que des cartes Clan, pour ne pas avoir a choisir la valeur d'une carte Elite, ce qui pourrait etre un choix trop long
 			for(int i = 0; i < Frontiere.getNbBornes(); i++) {
 				Borne borne = Frontiere.getBorne(i);
 				if(borne.getBorneWon() || borne.isBorneFull(this.numJoueur)) continue;
@@ -176,11 +178,8 @@ public class Joueur {
 				
 				else if(carteChoisie instanceof TactiqueJoker && hasPlayedJoker) throw new Exception("Vous avez déjà joué une carte Joker, vous ne pouvez pas en jouer plus d'une par partie.");
 
-				if(carteChoisie.getIsTactique()) {
-					if(this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) throw new Exception("Vous ne pouvez pas jouer plus de 1 carte Tactique de plus que votre adversaire. Nombre joué actuellement : " + this.nbTactiquePlayed);
-					
-					this.nbTactiquePlayed +=1;
-				}
+				if(carteChoisie instanceof TactiqueEffetBorne && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) throw new Exception("Vous ne pouvez pas jouer plus de 1 carte Tactique de plus que votre adversaire. Nombre joué actuellement : " + this.nbTactiquePlayed);
+
 				
 				System.out.print("Carte choisie : ");
 				carteChoisie.afficherCarte();
@@ -188,7 +187,7 @@ public class Joueur {
 				
 
 				//Si la carte choisi est une carte Clan ou une carte d'Elite, on peut la poser normalement dans une borne.
-				if(!carteChoisie.getIsTactique() || carteChoisie instanceof TroupesElites) {
+				if(carteChoisie instanceof CarteClan || carteChoisie instanceof TroupesElites) {
 					Borne borne = this.choisirBorne(carteChoisie);
 
 					if(borne == null) throw new Exception("Aucune borne choisie");
@@ -199,6 +198,7 @@ public class Joueur {
 					this.removeCarteFromListCartes(carteChoisie);
 					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
 					if(carteChoisie instanceof TactiqueJoker) hasPlayedJoker = true;
+					if(carteChoisie instanceof TactiqueEffetBorne) this.nbTactiquePlayed +=1;
 					aJoue = true;
 				}
 				else if(carteChoisie instanceof TactiqueEffetBorne) {
@@ -242,7 +242,7 @@ public class Joueur {
 	private boolean peutPoserCarte() {
 		for(Carte carte : listCartes) {
 			//si la carte est tactique, mais que l'on a joué plus de carte tactique que l'adversaire, ou si la carte est un Joker ET que l'on en a déjà joué un, alors on ne peut pas jouer cette carte. 
-			if((carte.getIsTactique() && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) || (carte instanceof TactiqueJoker && this.hasPlayedJoker)) {
+			if((carte instanceof TactiqueEffetBorne && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) || (carte instanceof TactiqueJoker && this.hasPlayedJoker)) {
 				continue;
 			}
 			if(carte.canBePlayed(this)) {

@@ -29,9 +29,9 @@ public class Pioche {
 			
 			piocheTactique.add(new TactiquePorteBouclier());
 			
-			piocheTactique.add(new TactiqueEffetBorne(false));
+			piocheTactique.add(new TactiqueColinMaillard());
 			
-			piocheTactique.add(new TactiqueEffetBorne(true));
+			piocheTactique.add(new TactiqueBatailleDeBoue());
 			
 			piocheTactique.add(new TactiqueBanshee());
 			
@@ -44,7 +44,7 @@ public class Pioche {
 		if(withVariante) {
 			piocheTactique.add(new VarianteSukuna());
 			
-			//piocheTactique.add(new VarianteSparrow());
+			piocheTactique.add(new VarianteSparrow());
 			
 			//piocheTactique.add(new VarianteAegis()); //chiant car foncitonne comme tactique effet borne
 		}

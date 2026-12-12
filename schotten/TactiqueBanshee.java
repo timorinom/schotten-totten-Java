@@ -2,7 +2,6 @@ package schotten;
 
 public class TactiqueBanshee extends TactiqueRuse {
 
-	
 	@Override
 	public void afficherCarte() {
 		System.out.print("[Banshee] ");
