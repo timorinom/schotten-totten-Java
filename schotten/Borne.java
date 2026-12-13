@@ -264,4 +264,17 @@ public class Borne {
 		this.listJoueur2 = tempList;
 		return;
 	}
+	
+	public ArrayList<TactiqueEffetBorne> getBorneEffects(){
+		return this.listTactiqueEffetBorne;
+	}
+	
+	public ArrayList<Carte> getBorneCards(boolean j1or2){
+		if (j1or2) {
+			return this.listJoueur1;
+		}
+		else {
+			return this.listJoueur2;
+		}
+	}
 }
