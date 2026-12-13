@@ -4,6 +4,11 @@ import java.util.*;
 
 ///Strategie qui privilegie uniquement les suites (sans prendre en compte les couleurs)
 public class StratSuite implements Strategie {
+	private final String nom = "Suite";
+	
+	public String getNom() {
+		return this.nom;
+	}
 	
 	public double scorePose(Joueur j, CarteClan carte, Borne borne) {
 		double cardVal = (double)carte.getNumber().ordinal();
@@ -39,7 +44,8 @@ public class StratSuite implements Strategie {
 				else if(tact instanceof TactiqueColinMaillard) {
 					double addedBotAverageVal = (3-botHandSize)*5;
 					///5 car c'est la valeur moyenne d'une carte
-					double score =(double)borne.somme(borne.getBorneCards(j.getJoueur1or2()));
+					//double score =(double)borne.somme(borne.getBorneCards(j.getJoueur1or2()));
+					double score = sommeClan(botBorneCards);
 					score+= addedBotAverageVal+ cardVal;
 					if (3>borne.getBorneCards(!j.getJoueur1or2()).size()) {
 						double opponentHandSize = borne.getBorneCards(!j.getJoueur1or2()).size();
@@ -101,10 +107,10 @@ public class StratSuite implements Strategie {
 		}
 	}
 	
-	
+	@Override
 	public Carte choisirCarte(Joueur j) {
 		Carte bestCard=null;
-		double bestScore = 0; 
+		double bestScore = -1; 
 		ArrayList<Carte> main = j.getMain();
 		
 		for	(Carte carte : main) {
@@ -142,10 +148,22 @@ public class StratSuite implements Strategie {
 		}
 	}*/
 	
+	///Fonction necessaire dans le cas de la somme des cartes de l'adversaire (Possibilite de cartes autres que clan)
+	///Donc la comparaison n'est que necessaire dans le cas d'un EffetBorne ColinMaillard
+	private double sommeClan(ArrayList<Carte> cartes) {
+		double somme = 0;
+		for (Carte c : cartes) {
+			if (c instanceof CarteClan) {
+				somme += ((CarteClan) c).getNumber().ordinal();
+			}
+		}
+		return somme;
+	}
 	
+	@Override
 	public Borne choisirBorne(Joueur j, Carte carte) {
 		Borne bestBorne=null; 
-		double bestScore=0;
+		double bestScore=-1;
 		for (int i=0; i<Frontiere.getNbBornes(); i++) {
 			Borne currBorne= Frontiere.getBorne(i);
 			if (currBorne.isBorneFull(j.getJoueur1or2())) {
@@ -163,6 +181,7 @@ public class StratSuite implements Strategie {
 			
 	}
 	
+	@Override
 	public boolean choisirPiocheClan(Joueur j) {
 		return true; ///un bot avec ce strategie ne sait que jouer les cartes Clan 
 	}

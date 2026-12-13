@@ -2,8 +2,6 @@ package schotten;
 
 import java.util.*;
 
-import javax.swing.text.html.HTMLDocument.HTMLReader.IsindexAction;
-
 public class Joueur {
 	private boolean numJoueur; //true = joueur1, false = joueur2
 	private boolean hasPlayedJoker;

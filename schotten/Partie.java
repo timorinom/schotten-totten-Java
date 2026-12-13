@@ -57,12 +57,18 @@ public class Partie {
 		
 		case 1:
 			joueurs.add(new Joueur(true)); // joueur 1 est pas un bot
-			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
+			Strategie strat = strategieAleatoire();
+			joueurs.add(new BotIA(false,strat)); // joueur 2 est un bot
+			///System.out.println("Votre adversaire joue avec la Strategie "+strat.getNom());
 			break;
 			
 		case 2:
-			joueurs.add(new BotIA(true, strategieAleatoire())); // joueur 1 est un bot
-			joueurs.add(new BotIA(false,strategieAleatoire())); // joueur 2 est un bot
+			Strategie strat1 = strategieAleatoire();
+			Strategie strat2 = strategieAleatoire();
+			joueurs.add(new BotIA(true, strat1)); // joueur 1 est un bot
+			joueurs.add(new BotIA(false,strat2)); // joueur 2 est un bot
+			System.out.println("Bot1 joue avec la Strategie "+strat1.getNom());
+			System.out.println("Bot2 joue avec la Strategie "+strat2.getNom());
 			break;
 		}
 		Frontiere.createBorne();

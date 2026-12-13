@@ -1,7 +1,5 @@
 package schotten;
 
-import javax.swing.DefaultRowSorter;
-
 public class TactiqueJoker extends Carte implements TroupesElites{
 	
 	@Override
