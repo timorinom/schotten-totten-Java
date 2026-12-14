@@ -67,7 +67,7 @@ public class Partie {
 			joueurs.add(new Joueur(true)); // joueur 1 est pas un bot
 			Strategie strat = strategieAleatoire();
 			joueurs.add(new BotIA(false,strat)); // joueur 2 est un bot
-			///System.out.println("Votre adversaire joue avec la Strategie "+strat.getNom());
+			System.out.println("Votre adversaire joue avec la Strategie "+strat.getNom());
 			break;
 			
 		case 2:

@@ -119,9 +119,9 @@ public class Joueur implements Serializable{
 	///Apres 50 Tentatives du bot, le botIA mettrait juste la premiere carte car on ne veut pas qu'il soit bloque dans un infinite loop
 	private boolean poserCoupDeSecours() {
 		for(Carte carte : this.getMain()) {
-			if(carte instanceof TactiqueEffetBorne) continue; //que des cartes Clan, pour ne pas avoir a choisir la valeur d'une carte Elite, ce qui pourrait etre un choix trop long
-			for(int i = 0; i < Frontiere.getNbBornes(); i++) {
-				Borne borne = Frontiere.getBorne(i);
+			if(carte.getIsTactique()) continue; //que des cartes Clan, pour ne pas avoir a choisir la valeur d'une carte Elite, ce qui pourrait etre un choix trop long
+			for(Borne borne :  Frontiere.getListeBornes()) {
+				
 				if(borne.getBorneWon() || borne.isBorneFull(this.numJoueur)) continue;
 
 				borne.addCarteToListCarte(this.numJoueur, carte);
