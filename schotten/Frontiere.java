@@ -127,7 +127,7 @@ public class Frontiere {
 	
 	public static boolean hasPlaceInBorneSomewhere(boolean j1or2) {
 		for(Borne borne : listBorne) {
-			if(borne.isBornEmpty(j1or2)) {
+			if(!borne.isBorneFull(j1or2)) {
 				return true;
 			}
 		}

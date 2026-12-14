@@ -64,64 +64,57 @@ public class StratCouleur implements Strategie {
 		ArrayList<Carte> oppBorneCards = borne.getBorneCards(!j.getJoueur1or2());
 		int botBorneCardsSize = botBorneCards.size();
 
-		int BonusCouleur=100;
+		int bonusCouleur=100;
 		
-		
-		if (borne.getBorneEffects().isEmpty()) {
-			//carte.afficherCarte();
-			int addedBotAverageVal = (3-botBorneCardsSize)*5;
-			if (this.couleurPossible(botBorneCards,carte.getCouleur()) && !borne.isBornEmpty(j.getJoueur1or2())) {
-				//System.out.println("Couleur possible, aucun tactiqueEffet score = " +(borne.somme(botBorneCards)+cardVal+ BonusCouleur+addedBotAverageVal));
-				return (borne.somme(botBorneCards)+cardVal/*+addedBotAverageVal*/)/**(botBorneCardsSize+1)*/ + BonusCouleur+addedBotAverageVal;
-			}
-			else if(borne.isBornEmpty(j.getJoueur1or2())){
-				//System.out.println("Couleur impossible, score = "+ (cardVal + addedBotAverageVal));
-				return cardVal + addedBotAverageVal;
-			}
-			else {
-				
-				//System.out.println("Somme : score = " + (borne.somme(botBorneCards)+cardVal));
-				return borne.somme(botBorneCards)/*+addedBotAverageVal*/+cardVal;
-			}
-		}
-		else {
-			for (TactiqueEffetBorne tact : borne.getBorneEffects()) {
-				if (tact instanceof TactiqueBatailleDeBoue) {
-					if (this.couleurPossible(botBorneCards,carte.getCouleur()) && !borne.isBornEmpty(j.getJoueur1or2())) {
-						return (borne.somme(botBorneCards)+cardVal+ BonusCouleur);
-					}
-					else if(borne.isBornEmpty(j.getJoueur1or2())){
-						return cardVal + 27;
-					}
-					else {	
-						return borne.somme(botBorneCards)+cardVal;
-					}
-				}
-				if(tact instanceof TactiqueColinMaillard) {
-					int addedBotAverageVal = (3-botBorneCardsSize)*5;
-					int score = sommeClan(botBorneCards);
-					score+= addedBotAverageVal + cardVal;
-					int opponentHandSize = borne.getBorneCards(!j.getJoueur1or2()).size();
-					int addedAverageVal = (3-opponentHandSize)*6;
-					if (score<addedAverageVal+sommeClan(oppBorneCards)) {
-						///Score inferieur, un des pires scenarios car ca garantit la borne a l'adversaire, donc score minimal, 1;
-						return 1;
-					}
-					else {
-						//System.out.println(score + " + " + 100);
-						return 100 + score;
-					}					
-				}
-				int addedBotAverageVal = (3-botBorneCardsSize)*5;
-				if (this.couleurPossible(botBorneCards,carte.getCouleur())) {
-					return (borne.somme(botBorneCards)+cardVal+addedBotAverageVal)*(botBorneCardsSize+1);
+		for (TactiqueEffetBorne tact : borne.getBorneEffects()) {
+			if(tact instanceof TactiqueColinMaillard) {
+				int addedBotAverageVal = (2-botBorneCardsSize)*5;
+				int score = sommeClan(botBorneCards);
+				score+= addedBotAverageVal + cardVal;
+				int opponentHandSize = borne.getBorneCards(!j.getJoueur1or2()).size();
+				int addedAverageVal = (3-opponentHandSize)*6;
+				if (score<addedAverageVal+sommeClan(oppBorneCards)) {
+					///Score inferieur, un des pires scenarios car ca garantit la borne a l'adversaire, donc score minimal, 1;
+					return 1;
 				}
 				else {
-					return borne.somme(botBorneCards)+addedBotAverageVal+cardVal;
+					//System.out.println(score + " + " + 100);
+					return carte.getNumber().ordinal()*14 + score;
 				}
 			}
+			else if (tact instanceof TactiqueBatailleDeBoue) {
+				if (this.couleurPossible(botBorneCards,carte.getCouleur()) && !borne.isBornEmpty(j.getJoueur1or2())) {
+					return (borne.somme(botBorneCards)+cardVal+ bonusCouleur);
+				}
+				else if(borne.isBornEmpty(j.getJoueur1or2())){
+					return cardVal + 27;
+				}
+				else {	
+					return borne.somme(botBorneCards)+cardVal;
+				}					
+			}
 		}
-		return 0;
+		int maybeFuturCouleur = 20;
+		carte.afficherCarte();
+		int addedBotAverageVal = (2-botBorneCardsSize)*5;
+		if (this.couleurPossible(botBorneCards,carte.getCouleur()) && !borne.isBornEmpty(j.getJoueur1or2())) {
+			//System.out.println("Couleur possible, aucun tactiqueEffet score = " +(borne.somme(botBorneCards)+cardVal+ bonusCouleur+addedBotAverageVal));
+			return (borne.somme(botBorneCards)+cardVal+ bonusCouleur+addedBotAverageVal);
+		}
+		else if(borne.isBornEmpty(j.getJoueur1or2())){
+			for(Carte otherCard : j.getMain()) {				
+				CarteClan other = (CarteClan) otherCard;
+				if(other == carte) continue;
+				if(other.getCouleur() == carte.getCouleur()) maybeFuturCouleur +=10;
+			}
+			//System.out.println("Couleur impossible, score = "+ (cardVal + addedBotAverageVal + maybeFuturCouleur));
+			return cardVal + addedBotAverageVal + 20; //20 étant le bonus potentielle de réalisation d'une couleur
+		}
+		else {	
+			
+			//System.out.println("Somme : score = " + (borne.somme(botBorneCards)+cardVal));
+			return borne.somme(botBorneCards)+cardVal;
+		}
 	}
 	
 	private int sommeClan(ArrayList<Carte> cartes) {

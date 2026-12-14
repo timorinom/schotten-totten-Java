@@ -89,8 +89,9 @@ public class Partie {
 	}
 	
 	private static Strategie strategieAleatoire() {
-		Strategie[] choix = { new StratSuite(), new StratBrelan(), new StratCouleur() };
+		Strategie[] choix = { /*new StratSuite(),*/ new StratBrelan(), new StratCouleur() };
 		return choix[new Random().nextInt(choix.length)];
+		//return new StratBrelan(); pour les tests
 	}	
 	
 	public void addExtensions(Carte carte) {
@@ -149,8 +150,7 @@ public class Partie {
 	        System.out.println("Partie chargée avec succès !");
 	        return true;
 	    } catch (IOException | ClassNotFoundException e) {
-	        System.out.println("Erreur lors du chargement : "
-	                           + e.getMessage());
+	        System.out.println("Erreur lors du chargement : "+ e.getMessage());
 	        return false;
 	    }
 	}
@@ -192,9 +192,7 @@ public class Partie {
 	            j2AJoue = aJoue;
 	            joueurCourant = 0;
 	            if (!j1AJoue && !j2AJoue) {
-	                System.out.println(
-	                    "Plus aucun coup possible pour les 2 joueurs."
-	                );
+	                System.out.println("Plus aucun coup possible pour les 2 joueurs.");
 	                Frontiere.afficheJoueurAvecLePlusDeBornePossede();
 	                break;
 	            }
@@ -210,7 +208,7 @@ public class Partie {
 	            break;
 	        }
 	    	// Proposition de sauvegarder apres chaque tour
-	        if(joueurs.get(joueurCourant) instanceof BotIA) {
+	        if(!(joueurs.get(joueurCourant) instanceof BotIA)) {
 	        	boolean hasDecide = false;
 	        	while(!hasDecide) {
 	        		try {

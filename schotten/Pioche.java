@@ -21,16 +21,16 @@ public class Pioche {
 		piocheTactique=new LinkedList<Carte>();
 		if(Partie.isPlayingWithTactique()) {
 			
-			piocheTactique.add(new TactiqueEspion());
+			/*piocheTactique.add(new TactiqueEspion());
 			
 			piocheTactique.add(new TactiqueJoker());
 			
 			piocheTactique.add(new TactiqueJoker());
 			
 			piocheTactique.add(new TactiquePorteBouclier());
-			
+			*/
 			piocheTactique.add(new TactiqueColinMaillard());
-			
+			/*
 			piocheTactique.add(new TactiqueBatailleDeBoue());
 			
 			piocheTactique.add(new TactiqueBanshee());
@@ -40,7 +40,7 @@ public class Pioche {
 			piocheTactique.add(new TactiqueTraitre());
 			
 			piocheTactique.add(new ChasseurDeTete());
-		}
+		*/}
 		if(withVariante) {
 			piocheTactique.add(new VarianteSukuna());
 			
