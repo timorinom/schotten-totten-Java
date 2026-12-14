@@ -131,22 +131,14 @@ public class Partie {
 	}
       
 	public static void sauvegarder() {
-	    SauvegardePartie save = new SauvegardePartie(
-	        joueurs,
-	        withTactique,
-	        nbBot,
-	        joueurCourant,
-	        j1AJoue,
-	        j2AJoue
-	    );
+	    SauvegardePartie save = new SauvegardePartie(joueurs, withTactique, nbBot, joueurCourant, j1AJoue, j2AJoue);
 
 	    try (ObjectOutputStream oos = new ObjectOutputStream(
 	            new FileOutputStream(SAVE_FILE))) {
 	        oos.writeObject(save);
 	        System.out.println("Partie sauvegardée avec succès !");
 	    } catch (IOException e) {
-	        System.out.println("Erreur lors de la sauvegarde : "
-	                           + e.getMessage());
+	        System.out.println("Erreur lors de la sauvegarde : " + e.getMessage());
 	    }
 	}
 
@@ -218,40 +210,61 @@ public class Partie {
 	            break;
 	        }
 	    	// Proposition de sauvegarder apres chaque tour
-	        System.out.println(
-	            "Voulez-vous sauvegarder la partie ? (oui/non)"
-	        );
-	        String choix = scanner.nextLine().trim();
-	        if (choix.equalsIgnoreCase("oui")) {
-	            sauvegarder();
-	            System.out.println("Voulez-vous arrêter de jouer? (oui/non)");
-	            choix = scanner.nextLine().trim();
-	            if (choix.equalsIgnoreCase("oui")) {
-		            System.out.println("Vous quittez le jeu, relancer le jeu à partir de la sauvegarde quand vous voulez recommencer.");
-		            System.exit(0);
-	            }
-	        }
+	        if(joueurs.get(joueurCourant) instanceof BotIA) {
+	        	boolean hasDecide = false;
+	        	while(!hasDecide) {
+	        		try {
+	        			System.out.println("Voulez-vous sauvegarder la partie ? (oui/non)");
+	    		        String choix = scanner.nextLine().trim();
+	    		        
+	    		        if (choix.equalsIgnoreCase("oui")) {
+	    		            sauvegarder();
+	    		            System.out.println("Voulez-vous arrêter de jouer? (oui/non)");
+	    		            choix = scanner.nextLine().trim();
+	    		            if (choix.equalsIgnoreCase("oui")) {
+	    			            System.out.println("Vous quittez le jeu, relancer le jeu à partir de la sauvegarde quand vous voulez recommencer.");
+	    			            System.exit(0);
+	    		            }
+	    		            hasDecide = true;
+	    		        }
+	    		        else if(choix.equalsIgnoreCase("non")) {
+	    		        	hasDecide = true;
+	    		        }
+					} catch (Exception e) {
+						System.out.println("Valeur incorrect, essayer entre 'oui' et 'non'.");
+					}
+	        	}
+	        	
+	        }   
 	    }
 	}
 
 	public static void main(String[] args) {
-		System.out.println("1. Nouvelle partie");
-	    System.out.println("2. Reprendre une sauvegarde");
+		
+	    boolean choiceMade = false;
 	    
-	    String choix = scanner.nextLine();
+	    while(!choiceMade) {
+	    	try {
+	    		System.out.println("1. Nouvelle partie");
+	    	    System.out.println("2. Reprendre une sauvegarde");
+	    		String choix = scanner.nextLine();
 
-	    if(choix.equals("1")) {
-	        createPartie();
-	        joueurCourant = 0;
-	        j1AJoue = false;
-	        j2AJoue = false;
+	    	    if(choix.equals("1")) {
+	    	        createPartie();
+	    	        joueurCourant = 0;
+	    	        j1AJoue = false;
+	    	        j2AJoue = false;
+	    	        choiceMade = true;
+	    	    }
+	    	    else if(choix.equals("2")) {
+	    	        if(!load()) throw new Exception("Impossible de charger la partie.");
+	    	        else choiceMade = true;
+	    	    }
+			} catch (Exception e) {
+				// TODO: handle exception
+			}
 	    }
-	    else if(choix.equals("2")) {
-	        if(!load()) {
-	            System.out.println("Impossible de reprendre la partie.");
-	            return;
-	        }
-	    }
+	    
 
 	    jouerPartie();
 	    partiTerminee();

@@ -10,7 +10,6 @@ public class Joueur implements Serializable{
 	private boolean hasPlayedJoker;
 	private int nbTactiquePlayed;
 	private ArrayList<Carte> listCartes;
-	//private boolean bot=false;//A ENLEVER POST-PHASE DE TEST
 	private static final int MAX_BOT_ATTEMPTS = 50;
 	
 	public Joueur(boolean j1or2) {
@@ -91,10 +90,6 @@ public class Joueur implements Serializable{
 		return listCartes.size() == 0;
 	}
 	
-	public boolean estBot() {
-		return false;
-	}
-	
 	protected Carte choisirCarte() {
 		this.afficherMain();
 		System.out.println("Choisissez la carte de votre main que vous souhaitez jouer (indice entier de 1 à votre nombre max de carte en main).");
@@ -158,7 +153,7 @@ public class Joueur implements Serializable{
 		while(!aJoue && !passe) {
 			try {
 				essais++;
-				if(this.estBot() && essais > MAX_BOT_ATTEMPTS) {
+				if(this instanceof BotIA && essais > MAX_BOT_ATTEMPTS) {
 					System.out.println("Le bot n'arrive pas à choisir : il joue un coup de secours.");
 					aJoue = this.poserCoupDeSecours();
 					passe = !aJoue; //s'il n'y a vraiment aucun coup possible, le bot passe son tour
