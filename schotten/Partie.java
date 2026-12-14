@@ -1,14 +1,22 @@
 package schotten;
 
 import java.util.*;
+import java.io.*;
 
 public class Partie {
-	private static int nbOfBot = 0;
+	private static int nbBot = 0;
 	private static ArrayList<Carte> extensions;
 	private static ArrayList<Joueur> joueurs;
 	private static boolean withTactique;
+	private static int joueurCourant = 0;
 	
 	public static Scanner scanner = new Scanner(System.in);
+	
+	// Etat des tours
+	private static boolean j1AJoue = false;
+	private static boolean j2AJoue = false;
+
+	private static final String SAVE_FILE = "save.ser";
 	
 	private static void createPartie() {		boolean withVariante = false;
 		
@@ -20,8 +28,8 @@ public class Partie {
 		        System.out.println("Avant de commencer, voulez vous jouez contre une autre personne ? contre l'ordinateur ? ou encore laissez l'ordinateur s'affronter seul ?");
 		        System.out.println("Répondez en entrant choix '0', '1', ou encore '2'.");
 		        
-		        nbOfBot = Integer.parseInt(scanner.nextLine());
-		        if(nbOfBot < 0 || nbOfBot > 2) throw new Exception();
+		        nbBot = Integer.parseInt(scanner.nextLine());
+		        if(nbBot < 0 || nbBot > 2) throw new Exception();
 		        
 		        
 		        
@@ -48,7 +56,7 @@ public class Partie {
 		Pioche.createPioches(withVariante);
 		
 		joueurs = new ArrayList<Joueur>();
-		switch (nbOfBot) {
+		switch (nbBot) {
 		
 		case 0: 
 			joueurs.add(new Joueur(true)); //joueur 1 est  pas un bot
@@ -72,18 +80,9 @@ public class Partie {
 			break;
 		}
 		Frontiere.createBorne();
-		Joueur j1 = joueurs.get(0);
-		Joueur j2 = joueurs.get(1);
-		while(!Frontiere.isPartieFinie()) {
-			boolean j1AJoue = j1.jouerTour();
-			if(Frontiere.isPartieFinie()) break;
-			boolean j2AJoue = j2.jouerTour();
-			if(!j1AJoue && !j2AJoue) {
-				System.out.println("Plus aucun coup possible pour les 2 joueurs : fin de la partie.");
-				Frontiere.afficheJoueurAvecLePlusDeBornePossede();
-				break;
-			}
-		}
+		//Joueur j1 = joueurs.get(0);
+		//Joueur j2 = joueurs.get(1);
+		jouerPartie();
 		partiTerminee();
 		//joueurs.getFirst().jouer(joueurs.getLast()); (on evite la recurcivite de celle ci)
 		
@@ -130,13 +129,132 @@ public class Partie {
 		if(j1or2) return joueurs.get(0).getNbTactiquePlayed();
 		else return joueurs.get(1).getNbTactiquePlayed();
 	}
-	
-	public static void main(String[] args) {
-
-			createPartie();
-			return;
-	}
       
+	public static void sauvegarder() {
+	    SauvegardePartie save = new SauvegardePartie(
+	        joueurs,
+	        withTactique,
+	        nbBot,
+	        joueurCourant,
+	        j1AJoue,
+	        j2AJoue
+	    );
+
+	    try (ObjectOutputStream oos = new ObjectOutputStream(
+	            new FileOutputStream(SAVE_FILE))) {
+	        oos.writeObject(save);
+	        System.out.println("Partie sauvegardée avec succès !");
+	    } catch (IOException e) {
+	        System.out.println("Erreur lors de la sauvegarde : "
+	                           + e.getMessage());
+	    }
+	}
+
+	public static boolean load() {
+	    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(SAVE_FILE))) {
+	        SauvegardePartie save = (SauvegardePartie) ois.readObject();
+	        save.restaurerPartie();
+	        System.out.println("Partie chargée avec succès !");
+	        return true;
+	    } catch (IOException | ClassNotFoundException e) {
+	        System.out.println("Erreur lors du chargement : "
+	                           + e.getMessage());
+	        return false;
+	    }
+	}
+	public static void setJoueurs(ArrayList<Joueur> j) {
+	    joueurs = j;
+	}
+
+	public static void setWithTactique(boolean b) {
+	    withTactique = b;
+	}
+
+	public static void setNbBot(int n) {
+	    nbBot = n;
+	}
+
+	public static void setJoueurCourant(int n) {
+	    joueurCourant = n;
+	}
+
+	public static void setJ1AJoue(boolean b) {
+	    j1AJoue = b;
+	}
+
+	public static void setJ2AJoue(boolean b) {
+	    j2AJoue = b;
+	}
 	
+
+	private static void jouerPartie() {
+	    while (!Frontiere.isPartieFinie()) {
+	    	Joueur joueur = joueurs.get(joueurCourant);
+	        boolean aJoue = joueur.jouerTour();
+	        
+	        if (joueurCourant == 0) {
+	            j1AJoue = aJoue;
+	            joueurCourant = 1;
+	            
+	        } else {
+	            j2AJoue = aJoue;
+	            joueurCourant = 0;
+	            if (!j1AJoue && !j2AJoue) {
+	                System.out.println(
+	                    "Plus aucun coup possible pour les 2 joueurs."
+	                );
+	                Frontiere.afficheJoueurAvecLePlusDeBornePossede();
+	                break;
+	            }
+	        }
+	        if (Frontiere.isPartieFinie()) {
+	            break;
+	        }
+	        ///Comme les deux joueurs ont termine leur tour;
+	        j1AJoue = false;
+	        j2AJoue=false;
+	        
+	        if(Frontiere.isPartieFinie()) {
+	            break;
+	        }
+	    	// Proposition de sauvegarder apres chaque tour
+	        System.out.println(
+	            "Voulez-vous sauvegarder la partie ? (oui/non)"
+	        );
+	        String choix = scanner.nextLine().trim();
+	        if (choix.equalsIgnoreCase("oui")) {
+	            sauvegarder();
+	            System.out.println("Voulez-vous arrêter de jouer? (oui/non)");
+	            choix = scanner.nextLine().trim();
+	            if (choix.equalsIgnoreCase("oui")) {
+		            System.out.println("Vous quittez le jeu, relancer le jeu à partir de la sauvegarde quand vous voulez recommencer.");
+		            System.exit(0);
+	            }
+	        }
+	    }
+	}
+
+	public static void main(String[] args) {
+		System.out.println("1. Nouvelle partie");
+	    System.out.println("2. Reprendre une sauvegarde");
+	    
+	    String choix = scanner.nextLine();
+
+	    if(choix.equals("1")) {
+	        createPartie();
+	        joueurCourant = 0;
+	        j1AJoue = false;
+	        j2AJoue = false;
+	    }
+	    else if(choix.equals("2")) {
+	        if(!load()) {
+	            System.out.println("Impossible de reprendre la partie.");
+	            return;
+	        }
+	    }
+
+	    jouerPartie();
+	    partiTerminee();
+	}
 
 }

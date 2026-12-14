@@ -70,7 +70,7 @@ public class Frontiere {
 			System.out.println("Partie terminée.");
 			if(scoreJoueur1 > scoreJoueur2 || nombreDeBornePossedeALaSuiteJ1 >=3) System.out.println("Le joueur 1 à gagné");
 			else System.out.println("Le joueur 2 à gagné");
-			Partie.partiTerminee();
+			isPartieFinie = true;
 		}
 		return;
 	}
@@ -161,5 +161,9 @@ public class Frontiere {
 	    listBorne = bornes;
 	    scoreCount = scores;
 	    isPartieFinie = partieFinie;
+	}
+	
+	public static void setPartieFinie(boolean bool) {
+	    isPartieFinie = bool;
 	}
 }

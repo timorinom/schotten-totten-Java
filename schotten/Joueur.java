@@ -240,8 +240,12 @@ public class Joueur implements Serializable{
 			hasPioche = this.piocherFinDeTour();
 		}
 		
-		if(passe && !hasPioche) return false;
-		else return true;
+		if(passe && !hasPioche) {
+			return false;
+		}
+		else {
+			return true;
+		}
 		//return aJoue; si le joueur a piocher, il pourra peut être jouer a la prochaine manche, ou si le joueur a juste jouer mais pas piocher, il pourra peut être jouer a la prochaine manche
 		//par contre si il ne pioche pas et ne joue pas, il sera toujours bloquer.
 	}
