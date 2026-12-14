@@ -9,6 +9,7 @@ public class Frontiere {
 	
 	public static void createBorne() {
 		listBorne = new ArrayList<Borne>();
+		isPartieFinie = false;
 		for(int i=0; i<9; i++) {
 			listBorne.add(new Borne());
 		}
