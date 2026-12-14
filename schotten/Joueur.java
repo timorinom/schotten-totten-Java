@@ -134,7 +134,6 @@ public class Joueur implements Serializable{
 	}
 	
 	public boolean jouerTour() {
-		Frontiere.afficherBorne();
 		System.out.print("Tour de ");
 		this.afficherJoueur1or2();
 		System.out.println(" de jouer : ");
@@ -239,6 +238,7 @@ public class Joueur implements Serializable{
 		if(!Frontiere.isPartieFinie() && !(carteChoisie instanceof ChasseurDeTete)) {
 			hasPioche = this.piocherFinDeTour();
 		}
+		Frontiere.afficherBorne();
 		
 		if(passe && !hasPioche) {
 			return false;
