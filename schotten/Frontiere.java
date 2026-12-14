@@ -146,4 +146,20 @@ public class Frontiere {
 	public static void addNewBorne() {
 		listBorne.add(new Borne());
 	}
+	
+	public static ArrayList<Borne> getListeBornes() {
+	    return new ArrayList<Borne>(listBorne);
+	}
+
+	public static String[] getScoreCount() {
+	    return scoreCount.clone();///Renvoie scoreCount a l'indentique
+	}
+
+	public static void restaurer(ArrayList<Borne> bornes,
+	                             String[] scores,
+	                             boolean partieFinie) {
+	    listBorne = bornes;
+	    scoreCount = scores;
+	    isPartieFinie = partieFinie;
+	}
 }
