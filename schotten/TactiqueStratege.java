@@ -21,6 +21,11 @@ public class TactiqueStratege extends TactiqueRuse {
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
 				if(!borne.isBornEmpty(j.getJoueur1or2()) && !borne.getBorneWon()) {
+					
+					for(Carte carte : borne.getBorneEffects()) {
+						if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouez pas y jouer une carte tactique");
+					}
+					
 					System.out.println("Choisissez quelle Carte Clan de cette borne vous voulez modifier (entrez sa position).");
 					Carte carteToMove = borne.getCarteListJoueur(j.getJoueur1or2(), Integer.parseInt(Partie.scanner.nextLine()));
 					
@@ -30,6 +35,10 @@ public class TactiqueStratege extends TactiqueRuse {
 					
 					System.out.println("Dans quelle borne souhaitez vous maintenant mettre cette carte ? (choisir une borne avec un espace disponible)");
 					Borne newBorne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
+					
+					for(Carte carte : borne.getBorneEffects()) {
+						if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouez pas y jouer une carte tactique");
+					}
 					
 					if(newBorne.isBorneFull(j.getJoueur1or2())) throw new Exception("Cette borne est déjà pleine !");
 					newBorne.addCarteToListCarte(j.getJoueur1or2(), carteToMove);

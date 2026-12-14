@@ -16,7 +16,14 @@ public class VarianteSparrow extends TactiqueRuse{
 				System.out.println("Choisissez quelle Borne vous voulez inverser (vous ne pouvez pas choisir une borne pleine du côté adverse, entrez sa position).");
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
+				
+				
 				if(!borne.isBorneFull(!j.getJoueur1or2()) && !borne.getBorneWon()) {
+
+					for(Carte carte : borne.getBorneEffects()) {
+						if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouvez pas y jouer une carte tactique");
+					}
+					
 					borne.inverseListCard();
 					poser = true;
 				}

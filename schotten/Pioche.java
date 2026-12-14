@@ -46,7 +46,7 @@ public class Pioche {
 			
 			piocheTactique.add(new VarianteSparrow());
 			
-			//piocheTactique.add(new VarianteAegis()); //chiant car foncitonne comme tactique effet borne
+			piocheTactique.add(new VarianteAegis()); 
 		}
 		
 

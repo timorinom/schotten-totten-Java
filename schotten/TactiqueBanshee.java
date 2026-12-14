@@ -21,8 +21,15 @@ public class TactiqueBanshee extends TactiqueRuse {
 				Borne borne = Frontiere.getBorne(Integer.parseInt(Partie.scanner.nextLine()));
 				
 				if((!borne.isBornEmpty(!j.getJoueur1or2()) || borne.getCarteTactiqueEffetBorne(0) != null) && !borne.getBorneWon()) {
+					
+					for(Carte carte : borne.getBorneEffects()) {
+						if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouez pas y jouer une carte tactique");
+					}
+					
 					if(!borne.isBornEmpty(!j.getJoueur1or2()) && borne.getCarteTactiqueEffetBorne(0) != null)
 					{
+						
+						
 						System.out.println("Si vous souhaitez supprimer une Carte Tactique Effet Borne, tapez '1', sinon tapez '2'");
 						int choix = Integer.parseInt(Partie.scanner.nextLine());
 						if(choix == 2) {
@@ -34,7 +41,7 @@ public class TactiqueBanshee extends TactiqueRuse {
 							detruit = true;
 						}
 						else if(choix == 1) {
-							System.out.println("Quelle est la position de la carte Tactique à supprimer ? (Renvoyez un nombre entier)");
+							System.out.println("Quelle est la position de la carte Tactique Effet Borne à supprimer ? (Renvoyez un nombre entier)");
 							TactiqueEffetBorne carteTactiqueEffetBorne = borne.getCarteTactiqueEffetBorne(Integer.parseInt(Partie.scanner.nextLine()));
 							borne.removeCarteFromListTactiqueEffetBorne(carteTactiqueEffetBorne);
 							detruit = true;

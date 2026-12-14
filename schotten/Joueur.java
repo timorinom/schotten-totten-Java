@@ -176,8 +176,7 @@ public class Joueur {
 				
 				else if(carteChoisie instanceof TactiqueJoker && hasPlayedJoker) throw new Exception("Vous avez déjà joué une carte Joker, vous ne pouvez pas en jouer plus d'une par partie.");
 
-				if(carteChoisie instanceof TactiqueEffetBorne && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) throw new Exception("Vous ne pouvez pas jouer plus de 1 carte Tactique de plus que votre adversaire. Nombre joué actuellement : " + this.nbTactiquePlayed);
-
+				if(carteChoisie.getIsTactique() && this.nbTactiquePlayed > Partie.getNbTactiquePlayed(!this.numJoueur)) throw new Exception("Vous ne pouvez pas jouer plus de 1 carte Tactique de plus que votre adversaire. Nombre joué actuellement : " + this.nbTactiquePlayed);
 				
 				System.out.print("Carte choisie : ");
 				carteChoisie.afficherCarte();
@@ -189,29 +188,41 @@ public class Joueur {
 					Borne borne = this.choisirBorne(carteChoisie);
 
 					if(borne == null) throw new Exception("Aucune borne choisie");
-					if(borne.getBorneWon()) throw new Exception("Borne déjà remportée");
-					if(borne.isBorneFull(this.numJoueur)) throw new Exception("Borne déjà pleine");
+					else if(borne.getBorneWon()) throw new Exception("Borne déjà remportée");
+					else if(borne.isBorneFull(this.numJoueur)) throw new Exception("Borne déjà pleine");
+					else if(carteChoisie.getIsTactique()) {
+						for(Carte carte : borne.getBorneEffects()) {
+							if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouez pas y jouer une carte tactique");
+						}
+					}
 
 					borne.addCarteToListCarte(this.numJoueur, carteChoisie); // on pose la carte
 					this.removeCarteFromListCartes(carteChoisie);
 					borne.isWon(this); //est ce que la borne a été rempli, si oui est ce que quelqu'un à gagner ?
 					if(carteChoisie instanceof TactiqueJoker) hasPlayedJoker = true;
-					if(carteChoisie instanceof TactiqueEffetBorne) this.nbTactiquePlayed +=1;
+					if(carteChoisie.getIsTactique()) this.nbTactiquePlayed +=1;
 					aJoue = true;
 				}
 				else if(carteChoisie instanceof TactiqueEffetBorne) {
 					Borne borne = this.choisirBorne(carteChoisie);
-
+					
 					if(borne == null) throw new Exception("Aucune borne choisie");
-					if(borne.getBorneWon()) throw new Exception("Borne déjà remportée"); //si la borne est déjà gagné, on ne peut plus la modifier.
+					else if(borne.getBorneWon()) throw new Exception("Borne déjà remportée");
+					else if(carteChoisie.getIsTactique()) {
+						for(Carte carte : borne.getBorneEffects()) {
+							if(carte instanceof VarianteAegis) throw new Exception("Borne protégée par Aegis, vous ne pouvez pas y jouer une carte tactique");
+						}
+					}
 
 					borne.addCarteToListTactiqueEffetBorne((TactiqueEffetBorne) carteChoisie);
 					this.removeCarteFromListCartes(carteChoisie);
+					this.nbTactiquePlayed +=1;
 					aJoue = true;
 				}
 				else {//il ne nous reste plus que les cartes tactiques ruses comme choix possible.
 					((TactiqueRuse) carteChoisie).Tactique(this);
 					if(!(carteChoisie instanceof ChasseurDeTete)) this.removeCarteFromListCartes(carteChoisie);
+					this.nbTactiquePlayed +=1;
 					aJoue = true;
 				}
 
@@ -226,7 +237,7 @@ public class Joueur {
 			hasPioche = this.piocherFinDeTour();
 		}
 		
-		if(passe && hasPioche) return false;
+		if(passe && !hasPioche) return false;
 		else return true;
 		//return aJoue; si le joueur a piocher, il pourra peut être jouer a la prochaine manche, ou si le joueur a juste jouer mais pas piocher, il pourra peut être jouer a la prochaine manche
 		//par contre si il ne pioche pas et ne joue pas, il sera toujours bloquer.
@@ -240,7 +251,7 @@ public class Joueur {
 	private boolean peutPoserCarte() {
 		for(Carte carte : listCartes) {
 			//si la carte est tactique, mais que l'on a joué plus de carte tactique que l'adversaire, ou si la carte est un Joker ET que l'on en a déjà joué un, alors on ne peut pas jouer cette carte. 
-			if((carte instanceof TactiqueEffetBorne && this.nbTactiquePlayed > Partie.getNbTactiquePlayedOtherPlayer(this.numJoueur)) || (carte instanceof TactiqueJoker && this.hasPlayedJoker)) {
+			if((carte.getIsTactique() && this.nbTactiquePlayed > Partie.getNbTactiquePlayed(!this.numJoueur)) || (carte instanceof TactiqueJoker && this.hasPlayedJoker)) {
 				continue;
 			}
 			if(carte.canBePlayed(this)) {
