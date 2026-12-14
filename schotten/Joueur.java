@@ -1,8 +1,11 @@
 package schotten;
 
 import java.util.*;
+import java.io.*;
 
-public class Joueur {
+public class Joueur implements Serializable{
+	private static final long serialVersionUID=1L;
+	
 	private boolean numJoueur; //true = joueur1, false = joueur2
 	private boolean hasPlayedJoker;
 	private int nbTactiquePlayed;

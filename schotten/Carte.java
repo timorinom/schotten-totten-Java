@@ -1,6 +1,10 @@
 package schotten;
 
-public class Carte {
+import java.io.*;
+
+public class Carte implements Serializable{
+	private static final long serialVersionUID = 1L;
+	
 	private boolean isTactique;
 	
 	public Carte(boolean isTactique) {

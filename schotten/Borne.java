@@ -1,8 +1,11 @@
 package schotten;
 
 import java.util.*;
+import java.io.*;
 
-public class Borne {
+public class Borne implements Serializable{
+	private static final long serialVersionUID=1L;
+	
 	private ArrayList<Carte> listJoueur1;
 	private ArrayList<Carte> listJoueur2;
 	private ArrayList<TactiqueEffetBorne> listTactiqueEffetBorne;

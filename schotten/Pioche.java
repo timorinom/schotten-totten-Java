@@ -3,7 +3,7 @@ import java.util.*;
 
 public class Pioche {
 	private static LinkedList<Carte> piocheClan;
-	public static final int nCartes=Number.values().length*Couleur.values().length+ 9; //nombre de carte Totale
+	public static final int nCartes=Number.values().length*Couleur.values().length+ 10; //nombre de carte Totale
 	private static LinkedList<Carte> piocheTactique;
 	
 	public static void createPioches(boolean withVariante) {
@@ -78,5 +78,19 @@ public class Pioche {
 		Collections.shuffle(piocheClan);
 		Collections.shuffle(piocheTactique);
 		return;
+	}
+	
+	public static LinkedList<Carte> getPiocheClan() {
+	    return new LinkedList<Carte>(piocheClan);
+	}
+
+	public static LinkedList<Carte> getPiocheTactique() {
+	    return new LinkedList<Carte>(piocheTactique);
+	}
+
+	public static void restaurer(LinkedList<Carte> clan,
+	                             LinkedList<Carte> tactique) {
+	    piocheClan = clan;
+	    piocheTactique = tactique;
 	}
 }
